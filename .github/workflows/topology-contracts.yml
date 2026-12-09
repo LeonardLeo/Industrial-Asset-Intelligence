@@ -1,0 +1,20 @@
+name: Optional topology numerical contracts
+on:
+  push:
+    branches: ["portfolio/asset-research"]
+    paths: ["asset_intelligence/topology_study.py", "tests_ml/**", "requirements-tda.txt", ".github/workflows/topology-contracts.yml"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  topology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-tda.txt pytest==8.4.2
+      - run: python -m pytest -q tests_ml

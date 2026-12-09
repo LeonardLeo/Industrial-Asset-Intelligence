@@ -1,0 +1,25 @@
+name: Xplora grouped temporal data quality audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-xplora.txt pytest==8.4.2
+      - run: python -m pytest -q tests_xplora
+      - run: python -m asset_intelligence.xplora_audit
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xplora-aggregate-audit
+          path: runs/xplora-audit.json
+          if-no-files-found: error

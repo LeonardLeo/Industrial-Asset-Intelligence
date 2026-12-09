@@ -1,0 +1,25 @@
+name: Fixed time-delay topology ablation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  topology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-tda.txt pytest==8.4.2
+      - run: python -m pytest -q tests_ml/test_topology.py
+      - run: python -m asset_intelligence.topology_study
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: topology-study-aggregate
+          path: runs/topology-study.json
+          if-no-files-found: error

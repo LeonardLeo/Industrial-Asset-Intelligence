@@ -1,0 +1,43 @@
+{
+  "source_commit": "68c98747565571f1cfb3127d0718eb7397bc934a",
+  "workflow_run": "48349817821",
+  "mode": "synthetic",
+  "captures": [
+    {
+      "path": "condition-replay.png",
+      "sha256": "8b0b1decf90e3bf1809ddb2358d659c8e568d234becc2e595c1e06f4c0eba139",
+      "width": 1440,
+      "height": 1996
+    },
+    {
+      "path": "mobile.png",
+      "sha256": "fe935533dcfce9ebc25ad09c0d78c6e9b1d06d0ace59acdd7a7869a2bfc77161",
+      "width": 390,
+      "height": 3026
+    },
+    {
+      "path": "research-record.png",
+      "sha256": "67d4e1f191b8fa86e0dd1d411b4d88b2f5e9d785a661061a657a69fecaa12eb8",
+      "width": 1440,
+      "height": 5496
+    },
+    {
+      "path": "research-mobile.png",
+      "sha256": "57d229b49c5b95a208a8b2e0f152cab7a7b68065c0e3426ec6663747672f6903",
+      "width": 390,
+      "height": 7112
+    },
+    {
+      "path": "policy-lab.png",
+      "sha256": "0c56ade0ded8b27b7225d1ee90327d6198edd16288084e5fad6d96e43ca89dff",
+      "width": 1440,
+      "height": 2011
+    },
+    {
+      "path": "policy-mobile.png",
+      "sha256": "ed65eff8a0c47ba2716564f176227aca084950f7abbdf1b0bb5e6e20ad289131",
+      "width": 390,
+      "height": 3049
+    }
+  ]
+}

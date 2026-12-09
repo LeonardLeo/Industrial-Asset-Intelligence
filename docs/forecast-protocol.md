@@ -1,0 +1,7 @@
+# Forecast benchmark protocol
+
+Freeze the official IMS archive SHA-256 before analysis. Test 2 contains 984 snapshots per channel. Fit a separate regression per channel, with 12-snapshot history and one-hour-ahead target (first available observation at or after the requested hour, at most ten minutes late). Origin and history are past-only; the model does not receive target timestamp, endpoint time or failure labels. Training, validation and test raw snapshot intervals are [0, floor(0.6N)), [floor(0.6N), floor(0.8N)), [floor(0.8N), N). Retain an example only if its entire history and target are within the same interval. Overlapping examples within intervals are dependent, not independent trials.
+
+Compare persistence and local trend on exactly the same examples. Two predeclared feature families: twelve lagged RMS values plus slope and history duration, and those features plus six current-signal statistics. BuildML explicit split and train-only standardisation. Candidates ridge alpha 1, ridge alpha 10 and a fixed-depth random forest. Choose minimum validation MAE separately within each family; evaluate the chosen model once on the held-out test. Report both families, not a test-selected winner. MAE and RMSE are amplitude units; R² may be negative under regime shift. No RUL or fault-onset claim, no transfer to another machine. Only aggregate metrics exported.
+
+The previous six-snapshot forecast and descriptive one-hour rolling baseline use a different protocol and target population; do not compare their errors directly against this benchmark.

@@ -1,0 +1,9 @@
+# Fixed time-delay topology ablation
+
+The question is whether the shape of a short vibration waveform provides additional forecast information beyond lagged RMS and conventional signal features. Select half the snapshots using a deterministic SHA-256 timestamp parity rule, independent of waveform or target. Standardise each individual waveform by its own mean and standard deviation (constant signal maps to zero). Construct 128 uniformly spaced anchor points, each with three coordinates separated by ten samples. Compute Vietoris–Rips persistent homology with ripser through dimension one. Summarise finite H0 lifetimes and the three largest H1 lifetimes, total H1 lifetime and count above 0.1 standardised-distance units. These are fixed engineering choices, not optimised on the test set.
+
+Reuse the purged 60/20/20 time-interval one-hour forecasting design. Select only origins with topology for both feature families. Compare fixed Ridge alpha 10 using BuildML training-only standardisation with identical raw-time support, plus persistence and local trend. No model selection on test, no fault-onset or remaining-life labels. Report results even if augmentation degrades performance. Within-partition overlapping windows and four channels from one rig are dependent. No evidence of transfer or physical defect topology. Raw signals and derived topology rows are not exported.
+
+Separate experimental branch until verified.
+
+Executed run 48335958821 succeeded on retry after a source acquisition error. Three topology contracts passed. 458 timestamp-selected snapshots yielded 262/75/96 matched examples per channel. Topology improved conventional ridge MAE for channels 2 and 3, worsened 1 and 4, and did not beat the best simple baseline for any channel. Reported as a negative ablation, not a claim of improved industrial monitoring.

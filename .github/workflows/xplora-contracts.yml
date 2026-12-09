@@ -1,0 +1,20 @@
+name: Optional Xplora integration contracts
+on:
+  push:
+    branches: ["portfolio/asset-research"]
+    paths: ["asset_intelligence/xplora_audit.py", "tests_xplora/**", "requirements-xplora.txt", ".github/workflows/xplora-contracts.yml"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-xplora.txt pytest==8.4.2
+      - run: python -m pytest -q tests_xplora
