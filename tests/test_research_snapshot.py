@@ -49,3 +49,17 @@ def test_xplora_snapshot():
     for run,counts in ((1,(24,188,2106,1979)),(2,(0,0,983,978)),(3,(3,5,4441,4421))):
         for g in (x for x in a["groups"] if x["series"].startswith(f"T{run}-")):
             assert (g["long_gaps"],g["off_grid_gaps"],*[x["paired_rows"] for x in g["rms_lags"]])==counts
+
+def test_endpoint_sensitivity_snapshot():
+    d=json.loads((Path(__file__).parents[1]/"asset_intelligence/web/research-results.json").read_text())
+    a=d["endpoint"]["aggregate"]
+    assert a["archive_sha256"]==ARCHIVE_SHA and a["additional_snapshots"]==1876
+    lo,hi=a["intervals"]
+    assert [lo["snapshots"],hi["snapshots"]]==[4448,6324]
+    assert [c["absolute_four_feature"]["alert_snapshots"] for c in lo["channels"]]==[0,0,0,72]
+    assert [c["absolute_four_feature"]["alert_snapshots"] for c in hi["channels"]]==[299,149,346,313]
+    assert 6.08<hi["channels"][2]["final_reference_ratio"]<6.09
+    for c,v in zip(lo["channels"],hi["channels"]):
+        assert c["reference_median_rms"]==v["reference_median_rms"]
+        for key in ("absolute_four_feature","relative_rms","rms_only_default"):
+            if c[key]["first_alert"] is not None:assert c[key]["first_alert"]==v[key]["first_alert"]

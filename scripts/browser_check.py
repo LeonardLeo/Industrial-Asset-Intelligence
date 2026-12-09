@@ -64,6 +64,8 @@ try:
         assert page.locator("#transfer-results tr").count()==3
         assert page.locator("#coverage-results tr").count()==4
         assert page.locator("#quality-results tr").count()==3
+        assert page.locator("#endpoint-results tr").count()==4
+        expect(page.locator("#endpoint-results tr").nth(2)).to_contain_text("6.08×")
         expect(page.locator("#coverage-results tr").first).to_contain_text("35.1%")
         page.locator("#coverage-level").select_option("0.95")
         assert page.locator("#coverage-results tr").count()==4
@@ -73,6 +75,10 @@ try:
         page.set_viewport_size({"width":390,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.screenshot(path=out/"research-mobile.png",full_page=True)
+        for width in (320,768):
+            page.set_viewport_size({"width":width,"height":900})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.set_viewport_size({"width":390,"height":900})
         page.get_by_role("navigation",name="Application pages").get_by_text("Condition replay").click()
         page.locator("#wave svg").wait_for()
         assert "revealed at the end" in page.locator("#forecast").inner_text()
@@ -106,6 +112,13 @@ try:
         page.set_viewport_size({"width":390,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.screenshot(path=out/"policy-mobile.png",full_page=True)
+        table=page.get_by_role("region",name="Policy comparison table")
+        table.focus()
+        assert table.evaluate("e => e === document.activeElement")
+        assert table.evaluate("e => e.scrollWidth > e.clientWidth")
+        for width in (320,768):
+            page.set_viewport_size({"width":width,"height":900})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors,errors
         assert not external,external
         browser.close()

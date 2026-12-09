@@ -3203,5 +3203,327 @@
       ],
       "scope": "Descriptive data readiness audit across independent run/channel timestamp groups. Exact 10/60 minute RMS lag counts and gap metrics checked against a separate timestamp-set oracle. Correlations are descriptive, not forecasts. No full EDA report, source-derived rows or raw signals exported."
     }
+  },
+  "endpoint": {
+    "workflow_run": 48348305280,
+    "source_commit": "7b9725d8f0f8b6eed95884dccb5f9b4efe36fe9e",
+    "aggregate": {
+      "archive_sha256": "6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2",
+      "inventory": {
+        "members": 6336,
+        "expanded_declared_bytes": 4564244758,
+        "nested_archives": 1,
+        "sidecars": 5,
+        "nested_formats": [
+          {
+            "format": "rar",
+            "bytes": 609047134
+          }
+        ],
+        "run": 3,
+        "snapshots": 6324
+      },
+      "intervals": [
+        {
+          "interval": "documented_interval",
+          "snapshots": 4448,
+          "first": "2004-03-04T09:27:46",
+          "last": "2004-04-04T19:01:57",
+          "shared_rms": {
+            "alert_snapshots": 0,
+            "episodes": 0,
+            "first_alert": null,
+            "hours_before_endpoint": null,
+            "post_reference_alert_fraction": 0,
+            "max_episode_snapshots": 0
+          },
+          "channels": [
+            {
+              "channel": 1,
+              "absolute_four_feature": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "reference_median_rms": 0.08039939315107164,
+              "final_median_rms": 0.07512232929298379,
+              "final_reference_ratio": 0.9343643819777077,
+              "rms_only_default": {
+                "method": "rms_only",
+                "threshold": 6,
+                "persistence": 3,
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 2,
+              "absolute_four_feature": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "reference_median_rms": 0.0927309466437717,
+              "final_median_rms": 0.07659696269400346,
+              "final_reference_ratio": 0.8260129489268847,
+              "rms_only_default": {
+                "method": "rms_only",
+                "threshold": 6,
+                "persistence": 3,
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 3,
+              "absolute_four_feature": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "relative_rms": {
+                "alert_snapshots": 25,
+                "episodes": 11,
+                "first_alert": "2004-03-23T10:51:57",
+                "hours_before_endpoint": 296.1666666666667,
+                "post_reference_alert_fraction": 0.005749770009199632,
+                "max_episode_snapshots": 10
+              },
+              "reference_median_rms": 0.06918782267393733,
+              "final_median_rms": 0.06966670269144012,
+              "final_reference_ratio": 1.0069214494544743,
+              "rms_only_default": {
+                "method": "rms_only",
+                "threshold": 6,
+                "persistence": 3,
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 4,
+              "absolute_four_feature": {
+                "alert_snapshots": 72,
+                "episodes": 5,
+                "first_alert": "2004-03-18T17:25:20",
+                "hours_before_endpoint": 409.61027777777775,
+                "post_reference_alert_fraction": 0.01655933762649494,
+                "max_episode_snapshots": 62
+              },
+              "relative_rms": {
+                "alert_snapshots": 631,
+                "episodes": 92,
+                "first_alert": "2004-03-18T17:25:20",
+                "hours_before_endpoint": 409.61027777777775,
+                "post_reference_alert_fraction": 0.1451241950321987,
+                "max_episode_snapshots": 94
+              },
+              "reference_median_rms": 0.055009823696551816,
+              "final_median_rms": 0.05619697697710452,
+              "final_reference_ratio": 1.021580750505607,
+              "rms_only_default": {
+                "method": "rms_only",
+                "threshold": 6,
+                "persistence": 3,
+                "alert_snapshots": 29,
+                "episodes": 2,
+                "first_alert": "2004-03-21T01:31:57",
+                "hours_before_endpoint": 353.5,
+                "post_reference_alert_fraction": 0.006669733210671573,
+                "max_episode_snapshots": 26
+              }
+            }
+          ]
+        },
+        {
+          "interval": "full_archive",
+          "snapshots": 6324,
+          "first": "2004-03-04T09:27:46",
+          "last": "2004-04-18T02:42:55",
+          "shared_rms": {
+            "alert_snapshots": 160,
+            "episodes": 1,
+            "first_alert": "2004-04-17T00:02:55",
+            "hours_before_endpoint": 26.666666666666668,
+            "post_reference_alert_fraction": 0.02570694087403599,
+            "max_episode_snapshots": 160
+          },
+          "channels": [
+            {
+              "channel": 1,
+              "absolute_four_feature": {
+                "alert_snapshots": 299,
+                "episodes": 4,
+                "first_alert": "2004-04-15T15:42:55",
+                "hours_before_endpoint": 59,
+                "post_reference_alert_fraction": 0.04803984575835476,
+                "max_episode_snapshots": 163
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "reference_median_rms": 0.08039939315107164,
+              "final_median_rms": 0.13981727182081471,
+              "final_reference_ratio": 1.7390339197970812,
+              "rms_only_default": {
+                "method": "rms_only",
+                "threshold": 6,
+                "persistence": 3,
+                "alert_snapshots": 110,
+                "episodes": 2,
+                "first_alert": "2004-04-17T06:12:55",
+                "hours_before_endpoint": 20.5,
+                "post_reference_alert_fraction": 0.017673521850899744,
+                "max_episode_snapshots": 107
+              }
+            },
+            {
+              "channel": 2,
+              "absolute_four_feature": {
+                "alert_snapshots": 149,
+                "episodes": 2,
+                "first_alert": "2004-04-17T00:02:55",
+                "hours_before_endpoint": 26.666666666666668,
+                "post_reference_alert_fraction": 0.023939588688946016,
+                "max_episode_snapshots": 127
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "reference_median_rms": 0.0927309466437717,
+              "final_median_rms": 0.21726378887519057,
+              "final_reference_ratio": 2.3429480312523387,
+              "rms_only_default": {
+                "method": "rms_only",
+                "threshold": 6,
+                "persistence": 3,
+                "alert_snapshots": 142,
+                "episodes": 2,
+                "first_alert": "2004-04-17T01:12:55",
+                "hours_before_endpoint": 25.5,
+                "post_reference_alert_fraction": 0.02281491002570694,
+                "max_episode_snapshots": 127
+              }
+            },
+            {
+              "channel": 3,
+              "absolute_four_feature": {
+                "alert_snapshots": 346,
+                "episodes": 3,
+                "first_alert": "2004-04-15T15:42:55",
+                "hours_before_endpoint": 59,
+                "post_reference_alert_fraction": 0.05559125964010283,
+                "max_episode_snapshots": 256
+              },
+              "relative_rms": {
+                "alert_snapshots": 378,
+                "episodes": 12,
+                "first_alert": "2004-03-23T10:51:57",
+                "hours_before_endpoint": 615.8494444444444,
+                "post_reference_alert_fraction": 0.06073264781491003,
+                "max_episode_snapshots": 353
+              },
+              "reference_median_rms": 0.06918782267393733,
+              "final_median_rms": 0.4209246781461893,
+              "final_reference_ratio": 6.083797146354618,
+              "rms_only_default": {
+                "method": "rms_only",
+                "threshold": 6,
+                "persistence": 3,
+                "alert_snapshots": 346,
+                "episodes": 3,
+                "first_alert": "2004-04-15T15:42:55",
+                "hours_before_endpoint": 59,
+                "post_reference_alert_fraction": 0.05559125964010283,
+                "max_episode_snapshots": 256
+              }
+            },
+            {
+              "channel": 4,
+              "absolute_four_feature": {
+                "alert_snapshots": 313,
+                "episodes": 7,
+                "first_alert": "2004-03-18T17:25:20",
+                "hours_before_endpoint": 729.2930555555556,
+                "post_reference_alert_fraction": 0.0502892030848329,
+                "max_episode_snapshots": 174
+              },
+              "relative_rms": {
+                "alert_snapshots": 865,
+                "episodes": 94,
+                "first_alert": "2004-03-18T17:25:20",
+                "hours_before_endpoint": 729.2930555555556,
+                "post_reference_alert_fraction": 0.13897814910025708,
+                "max_episode_snapshots": 168
+              },
+              "reference_median_rms": 0.055009823696551816,
+              "final_median_rms": 0.24085662091644988,
+              "final_reference_ratio": 4.3784292464756165,
+              "rms_only_default": {
+                "method": "rms_only",
+                "threshold": 6,
+                "persistence": 3,
+                "alert_snapshots": 245,
+                "episodes": 7,
+                "first_alert": "2004-03-21T01:31:57",
+                "hours_before_endpoint": 673.1827777777778,
+                "post_reference_alert_fraction": 0.03936375321336761,
+                "max_episode_snapshots": 166
+              }
+            }
+          ]
+        }
+      ],
+      "additional_snapshots": 1876,
+      "additional_calendar_hours": 319.6827777777778,
+      "scope": "Both intervals use identical initial reference and fixed alert rules. Endpoint proximity is retrospective and changes when the endpoint definition changes. Neither endpoint is independently verified physical failure time. No RUL fitting, no fault-onset or operational recommendation."
+    }
   }
 }

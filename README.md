@@ -47,8 +47,9 @@ The official archive contains 9,464 snapshots and 951,910,400 individual channel
 | Whole-run transfer | One of three rotations improves persistence MAE | [48339656645](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48339656645) |
 | Forecast uncertainty | Rolling 90% intervals achieve only 77.8–80.9% empirical coverage | [48346515704](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48346515704) |
 | Xplora temporal audit | All 16 grouped series match an independent gap and exact-time lag oracle | [48346927913](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48346927913) |
+| Test 3 endpoint sensitivity | Channel 3 final median RMS changes from 1.01× to 6.08× reference when the full archive is included | [48348305280](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48348305280) |
 
-The research record retains unsuccessful model comparisons. No learned model is deployed. The reference interval is assumed relatively stable, not independently labelled healthy. A persistent change is not an independently verified fault onset. An archived endpoint is not a measured physical remaining-life target. The unfiltered Hilbert envelope PSD is exploratory, not a validated bearing defect-frequency diagnostic. The cost calculator does not model successful repair or avoided failures.
+The research record retains unsuccessful model comparisons. No learned model is deployed. The reference interval is assumed relatively stable, not independently labelled healthy. A persistent change is not an independently verified fault onset. An archived endpoint is not a measured physical remaining-life target. The primary and complete Test 3 intervals give substantially different results; both are shown rather than treating either as failure truth. Replay is retrospective: the browser receives the loaded series, and hides future points visually; it is not a blinded live experiment. The unfiltered Hilbert envelope PSD is exploratory, not a validated bearing defect-frequency diagnostic. The cost calculator does not model successful repair or avoided failures.
 
 ## Reproduce the studies
 
@@ -61,6 +62,7 @@ Install `requirements-data.txt` for the official archive and run `python -m asse
 | Whole-run transfer | requirements-data.txt + requirements-ml.txt | asset_intelligence.regime_study |
 | Residual intervals | requirements-data.txt | asset_intelligence.uncertainty_study |
 | Xplora audit | requirements-xplora.txt | asset_intelligence.xplora_audit |
+| Endpoint sensitivity | requirements-data.txt | asset_intelligence.endpoint_study |
 
 Execute each module with `python -m MODULE`. Outputs are aggregate JSON in the ignored `runs/` directory. The research modules acquire the pinned official archive into temporary storage; network access and local processing permission are required. No trained weights or source-derived per-observation results are redistributed.
 
@@ -74,6 +76,6 @@ python -m playwright install chromium
 python scripts/browser_check.py
 ```
 
-[Capture provenance](docs/screenshots/manifest.json) · [Research plan](docs/RESEARCH_PLAN.md) · [Forecast protocol](docs/forecast-protocol.md) · [Topology](docs/topology-protocol.md) · [Regime](docs/regime-protocol.md) · [Uncertainty](docs/uncertainty-protocol.md) · [Xplora](docs/xplora-protocol.md)
+[Capture provenance](docs/screenshots/manifest.json) · [Research plan](docs/RESEARCH_PLAN.md) · [Forecast protocol](docs/forecast-protocol.md) · [Topology](docs/topology-protocol.md) · [Regime](docs/regime-protocol.md) · [Uncertainty](docs/uncertainty-protocol.md) · [Xplora](docs/xplora-protocol.md) · [Endpoint sensitivity](docs/endpoint-protocol.md)
 
 Source: [NASA PCoE Bearing Data Set](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), J. Lee, H. Qiu, G. Yu, J. Lin and Rexnord Technical Services (2007), IMS, University of Cincinnati. Nominal sampling rate 20 kHz; physical measurement units not confirmed. Source data and software licensing are separate.

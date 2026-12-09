@@ -1,4 +1,4 @@
-name: Publish Xplora-inclusive research and synchronized replay evidence
+name: Publish endpoint-inclusive research and release candidate captures
 on:
   push:
     branches: ["portfolio/asset-research"]
