@@ -29,5 +29,5 @@ def analyse(x,fs=20000,include_trace=False):
         # Min/max envelope preserves narrow impulses rather than stride sampling.
         blocks=np.array_split(x, min(256,len(x)))
         result["trace"]=[[float(v.min()),float(v.max())] for v in blocks]
-        result["spectrum"]=[[float(f),float(p)] for f,p in zip(freq[::2],psd[::2])]
+        result["spectrum"]=[[float(f),float(p)] for f,p in zip(freq,psd)]
     return result

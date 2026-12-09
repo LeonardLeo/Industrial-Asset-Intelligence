@@ -22,15 +22,19 @@ MAX_MEMBER=8*1024**2
 TIMESTAMP=re.compile(r"^\d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2}\.\d{2}$")
 NESTED=(".zip",".rar",".7z",".tar",".gz")
 FS=20000
+ARCHIVE_SHA="6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2"
+RUN_CHANNELS={1:8,2:4,3:4}
+RUN_NAMES={1:r"1st[_ -]?test|test[_ -]?1",2:r"2nd[_ -]?test|test[_ -]?2",3:r"3rd[_ -]?test|4th[_ -]?test|test[_ -]?3"}
 
-def parse_snapshot(raw):
+def parse_snapshot(raw,channels=4):
+    if channels not in (4,8):raise ValueError("Unsupported channel count")
     if len(raw)>MAX_MEMBER:raise ValueError("Snapshot exceeds limit")
     text=raw.decode("ascii")
     lines=text.splitlines()
     if len(lines)!=20480:raise ValueError("Unexpected sample count")
-    if any(len(line.split())!=4 for line in lines):raise ValueError("Unexpected channel count")
+    if any(len(line.split())!=channels for line in lines):raise ValueError("Unexpected channel count")
     a=np.loadtxt(lines,dtype=np.float64)
-    if a.shape!=(20480,4) or not np.isfinite(a).all():raise ValueError("Invalid snapshot")
+    if a.shape!=(20480,channels) or not np.isfinite(a).all():raise ValueError("Invalid snapshot")
     return a
 
 def acquire(path):
@@ -45,6 +49,7 @@ def acquire(path):
                     h.update(chunk);dest.write(chunk)
             with path.open("rb") as src:
                 if src.read(4)!=b"PK\x03\x04":raise ValueError("Response is not ZIP")
+            if h.hexdigest()!=ARCHIVE_SHA:raise ValueError("Archive digest differs from verified source")
             return {"url":url,"bytes":size,"sha256":h.hexdigest(),"previous_attempts":failures}
         except (OSError,ValueError) as e:
             failures.append({"url":url,"error":type(e).__name__,"http_status":getattr(e,"code",None)})
@@ -54,7 +59,11 @@ def acquire(path):
 def is_test2(path):
     return bool(re.search(r"(?:^|[/\\])(?:2nd[_ -]?test|test[_ -]?2)(?:[/\\.]|$)",path,re.I))
 
-def read_archive(path,workspace):
+def run_matches(path,run):
+    return bool(re.search(r"(?:^|/)(?:"+RUN_NAMES[run]+r")(?:[/.]|$)",path,re.I))
+
+def read_archive(path,workspace,run=2,trace_sink=None):
+    channels=RUN_CHANNELS[run]
     import libarchive
     rows={};inventory={"members":0,"expanded_declared_bytes":0,"nested_archives":0,"test2_snapshots":0,"sidecars":0,"nested_formats":[]}
     def walk(archive,ancestry="",depth=0):
@@ -74,8 +83,8 @@ def read_archive(path,workspace):
                 if inventory["expanded_declared_bytes"]>MAX_EXPANDED:raise ValueError("Expansion budget exceeded")
                 basename=name.rsplit("/",1)[-1]
                 if name.lower().endswith(NESTED):
-                    # Skip named runs 1 and 3; descend generic containers.
-                    if re.search(r"(?:^|/)(?:1st[_ -]?test|3rd[_ -]?test)(?:[/.]|$)",context,re.I):continue
+                    # Skip other named runs; descend generic containers.
+                    if any(run_matches(context,k) for k in RUN_NAMES if k!=run):continue
                     inventory["nested_archives"]+=1
                     target=workspace/f"nested-{inventory['nested_archives']}"
                     n=0
@@ -90,7 +99,7 @@ def read_archive(path,workspace):
                     print(json.dumps({"nested_member":basename,"format":fmt,"bytes":n}),flush=True)
                     try:walk(target,context,depth+1)
                     finally:target.unlink(missing_ok=True)
-                elif is_test2(context) and TIMESTAMP.fullmatch(basename):
+                elif run_matches(context,run) and TIMESTAMP.fullmatch(basename):
                     if size>MAX_MEMBER:raise ValueError("Snapshot exceeds limit")
                     raw=bytearray()
                     for block in entry.get_blocks():
@@ -98,11 +107,22 @@ def read_archive(path,workspace):
                         if len(raw)>MAX_MEMBER:raise ValueError("Snapshot exceeds read limit")
                     stamp=datetime.strptime(basename,"%Y.%m.%d.%H.%M.%S").isoformat()
                     if stamp in rows:raise ValueError("Duplicate snapshot timestamp")
-                    a=parse_snapshot(bytes(raw))
-                    rows[stamp]=[analyse(a[:,j],FS) for j in range(4)]
+                    a=parse_snapshot(bytes(raw),channels)
+                    features=[]
+                    for j in range(channels):
+                        item=analyse(a[:,j],FS,include_trace=trace_sink is not None)
+                        if trace_sink is not None:trace_sink(stamp,j,item.pop("trace"),item.pop("spectrum"))
+                        features.append(item)
+                    rows[stamp]=features
                     inventory["test2_snapshots"]+=1
     walk(path)
-    if len(rows)!=984:raise ValueError(f"Expected 984 test-2 snapshots, found {len(rows)}; inventory={inventory}")
+    expected={1:2156,2:984}
+    if run in expected and len(rows)!=expected[run]:raise ValueError(f"Run {run}: expected {expected[run]} snapshots, found {len(rows)}")
+    if run==3 and not 4448<=len(rows)<=7000:raise ValueError(f"Run 3 archive inventory outside documented investigation bounds: {len(rows)}")
+    inventory["run"]=run
+    inventory["snapshots"]=len(rows)
+    inventory.pop("test2_snapshots")
+    if run==2:inventory["test2_snapshots"]=len(rows)
     return rows,inventory
 
 def study(source,rows,inventory):

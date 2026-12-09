@@ -1,0 +1,27 @@
+name: Source-locked IMS multi-run research
+on:
+  push:
+    branches: ["portfolio/asset-research"]
+    paths: ["asset_intelligence/multi_run.py", "asset_intelligence/policies.py", ".github/workflows/multi-run.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-data.txt
+      - run: python -m asset_intelligence.multi_run
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multi-run-aggregate
+          path: runs/multi-run.json
+          if-no-files-found: error
