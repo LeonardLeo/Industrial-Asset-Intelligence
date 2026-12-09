@@ -6,6 +6,7 @@ import sqlite3
 from pathlib import Path
 from flask import Flask,abort,jsonify,request
 from .ims import ARCHIVE_SHA
+from .maintenance import compare
 
 MAX_METADATA=64*1024*1024
 
@@ -41,6 +42,16 @@ def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
     def index():return app.send_static_file("index.html")
     @app.get("/research")
     def research():return app.send_static_file("research.html")
+    @app.get("/policy")
+    def policy_page():return app.send_static_file("policy.html")
+    @app.get("/api/policy/<asset>")
+    def policy(asset):
+        row=next((a for a in data["assets"] if a["id"]==asset),None)
+        if row is None:abort(404)
+        try:
+            result=compare(row["monitor"]["rows"],row["monitor"]["reference_count"],request.args.get("method","four_feature_max"),int(request.args.get("threshold",6)),int(request.args.get("persistence",3)),float(request.args.get("inspection_cost",150)),float(request.args.get("inspection_hours",1)),float(request.args.get("downtime_rate",200)))
+        except (ValueError,TypeError,OverflowError):abort(400)
+        return jsonify({"mode":data["mode"],"asset":asset,**result})
     @app.get("/api/replay")
     def replay():return jsonify({**data,"assets":[{k:v for k,v in a.items() if k!="traces"} for a in data["assets"]]})
     @app.get("/api/trace/<asset>/<int:index>")

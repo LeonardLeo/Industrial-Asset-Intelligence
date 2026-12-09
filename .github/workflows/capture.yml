@@ -1,4 +1,4 @@
-name: Publish replay and public aggregate research screenshots
+name: Publish complete replay, research and policy lab captures
 on:
   push:
     branches: ["portfolio/asset-research"]

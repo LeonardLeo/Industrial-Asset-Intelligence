@@ -50,6 +50,8 @@ try:
         assert "984" in page.locator("#source-metrics").inner_text()
         assert page.locator("#alerts tr").count()==4
         assert "440" in page.locator("#alerts tr").first.inner_text()
+        assert page.locator("#run-inventory tr").count()==3
+        assert page.locator("#ml-results tr").count()==4
         page.screenshot(path=out/"research-record.png",full_page=True)
         page.set_viewport_size({"width":390,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -57,6 +59,26 @@ try:
         page.get_by_role("navigation",name="Application pages").get_by_text("Condition replay").click()
         page.locator("#wave svg").wait_for()
         assert "revealed at the end" in page.locator("#forecast").inner_text()
+        page.get_by_role("navigation",name="Application pages").get_by_text("Policy lab").click()
+        page.locator("#policy-table tr").first.wait_for()
+        assert page.locator("#policy-table tr").count()==24
+        page.locator("#method").select_option("rms_only")
+        page.locator("#threshold").select_option("8")
+        page.locator("#inspection_cost").fill("250")
+        page.get_by_role("button",name="Evaluate scenario").click()
+        page.wait_for_function("document.querySelector('#selection').textContent.includes('RMS only / 8')")
+        assert page.locator(".selected-policy").count()==1
+        page.set_viewport_size({"width":1440,"height":1000})
+        page.screenshot(path=out/"policy-lab.png",full_page=True)
+        with page.expect_download() as download:
+            page.get_by_role("button",name="Export scenario JSON").click()
+        import json
+        scenario=json.loads(Path(download.value.path()).read_text())
+        assert scenario["assumptions"]["inspection_cost"]==250
+        assert scenario["selected"]["method"]=="rms_only"
+        page.set_viewport_size({"width":390,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.screenshot(path=out/"policy-mobile.png",full_page=True)
         assert not errors,errors
         assert not external,external
         browser.close()

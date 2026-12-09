@@ -12,6 +12,11 @@ async function start(){try{
  const row=el("tr"),p=el("td",f(ch.forecast.persistence.mae)),t=el("td",f(ch.forecast.local_trend.mae));(ch.forecast.persistence.mae<=ch.forecast.local_trend.mae?p:t).className="winner";row.append(el("td","CH-"+ch.channel),p,t);$("forecast-results").append(row)}
  kv("provenance",[["Archive SHA-256",a.source.sha256],["Source revision",d.source_commit],["First snapshot",a.first_timestamp],["Last snapshot",a.last_timestamp],["Source",a.source.url]]);
  $("run-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.workflow_run;
+ const multi=d.multi_run.aggregate,ml=d.buildml.aggregate;
+ for(const run of multi.runs){const tr=el("tr");for(const v of ["Test "+run.run,n(run.observed_count),n(run.analysis_count),run.channels.length])tr.append(el("td",v));$("run-inventory").append(tr);const section=el("div");section.className="burden-run";section.append(el("strong","Test "+run.run));for(const ch of run.channels){const row=el("div");row.className="burden-row";const p=el("progress");p.max=1;p.value=ch.default.post_reference_alert_fraction;p.setAttribute("aria-label","Test "+run.run+" channel "+ch.channel+" alert fraction");row.append(el("span","CH "+ch.channel),p,el("span",f(p.value*100,1)+"%"));section.append(row)}$("run-burden").append(section)}
+ for(const ch of ml.channels){const tr=el("tr"),v=[ch.baselines.test.persistence.mae,ch.baselines.test.trend.mae,ch.models.lag_only.test.mae,ch.models.lag_plus_signal.test.mae];tr.append(el("td",ch.id));for(const value of v){const cell=el("td",f(value,4));if(value===Math.min(...v))cell.className="winner";tr.append(cell)}$("ml-results").append(tr)}
+ $("multi-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.multi_run.workflow_run;
+ $("ml-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.buildml.workflow_run;
  $("research-body").hidden=false
 }catch(e){$("research-error").textContent="Verified research snapshot unavailable; no substitute results have been provided."}}
 start();
