@@ -17,6 +17,7 @@ function plot(id,series,{width=640,height=180,min=0,max=1,xMax=1,xLabel="",unit=
 function kv(id,values){$(id).replaceChildren();for(const [k,v] of values){const d=el("div");d.append(el("dt",k),el("dd",v));$(id).append(d)}}
 async function show(){
  const a=data.assets[selected],rows=a.monitor.rows,r=rows[index],token=++requestId;
+ $("error").textContent="";$("wave").replaceChildren(el("p","Loading selected signal…"));$("spectrum").replaceChildren(el("p","Loading selected spectrum…"));
  $("cursor").value=index;$("cursor").max=rows.length-1;$("index").textContent=(index+1)+" / "+rows.length;$("stamp").textContent=r.timestamp;
  $("prev").disabled=index===0;$("next").disabled=index===rows.length-1;
  $("channels").replaceChildren();data.assets.forEach((asset,i)=>{const row=asset.monitor.rows[index],b=el("button");b.className="channel";b.setAttribute("aria-pressed",String(i===selected));const st=el("span",row.state);st.className="state "+row.state;b.append(st,el("span",asset.label),el("b",fmt(row.rms)),el("small","RMS amplitude"));b.onclick=()=>{selected=i;show();$("channels").children[i].focus()};$("channels").append(b)});

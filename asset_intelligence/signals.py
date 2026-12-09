@@ -7,7 +7,7 @@ FEATURES=("rms","std","peak","crest","kurtosis","dominant_hz","spectral_centroid
 
 def analyse(x,fs=20000,include_trace=False):
     x=np.asarray(x,dtype=np.float64)
-    if x.ndim!=1 or not 1024<=len(x)<=65536 or not np.isfinite(x).all() or not 20000<=fs<=100000:
+    if x.ndim!=1 or not 1024<=len(x)<=65536 or not np.isfinite(x).all() or not 20000<=fs<=100000 or not np.isfinite(fs):
         raise ValueError("Expected a finite, bounded one-dimensional signal and supported sampling frequency")
     if np.max(np.abs(x))>1e8:raise ValueError("Signal magnitude exceeds numerical bound")
     centered=x-x.mean()

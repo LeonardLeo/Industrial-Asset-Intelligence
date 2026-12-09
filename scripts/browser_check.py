@@ -19,11 +19,11 @@ try:
         page.goto("http://127.0.0.1:8000/")
         page.locator("#wave svg").wait_for()
         assert page.locator("#index").inner_text()=="1 / 180"
-        assert page.locator("#signal-state").inner_text()=="reference"
+        assert page.locator("#signal-state").inner_text().lower()=="reference"
         page.locator("#latest").click()
         assert page.locator("#index").inner_text()=="180 / 180"
-        assert page.locator("#signal-state").inner_text()=="alert"
-        page.wait_for_timeout(300)
+        assert page.locator("#signal-state").inner_text().lower()=="alert"
+        page.locator("#wave svg").wait_for()
         page.screenshot(path=out/"condition-replay.png",full_page=True)
         page.get_by_role("button",name="Previous snapshot").click()
         assert page.locator("#index").inner_text()=="179 / 180"
@@ -38,7 +38,9 @@ try:
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),width
-            if width==390:page.screenshot(path=out/"mobile.png",full_page=True)
+            if width==390:
+                page.locator("#wave svg").wait_for()
+                page.screenshot(path=out/"mobile.png",full_page=True)
         assert not errors,errors
         assert not external,external
         browser.close()

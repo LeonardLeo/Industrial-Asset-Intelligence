@@ -15,6 +15,7 @@ from .signals import analyse
 from .monitor import calibrate,forecast
 
 URL="https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip"
+SOURCES=(URL,"https://data.nasa.gov/docs/legacy/IMS.zip")
 MAX_ARCHIVE=3*1024**3
 MAX_EXPANDED=12*1024**3
 MAX_MEMBER=8*1024**2
@@ -33,13 +34,22 @@ def parse_snapshot(raw):
     return a
 
 def acquire(path):
-    h=hashlib.sha256();size=0
-    with urlopen(Request(URL,headers={"User-Agent":"Industrial Asset Intelligence research"}),timeout=60) as r, path.open("xb") as dest:
-        while chunk:=r.read(1024*1024):
-            size+=len(chunk)
-            if size>MAX_ARCHIVE:raise ValueError("Archive exceeds download budget")
-            h.update(chunk);dest.write(chunk)
-    return {"url":URL,"bytes":size,"sha256":h.hexdigest()}
+    failures=[]
+    for url in SOURCES:
+        h=hashlib.sha256();size=0
+        try:
+            with urlopen(Request(url,headers={"User-Agent":"Industrial Asset Intelligence research"}),timeout=60) as r, path.open("xb") as dest:
+                while chunk:=r.read(1024*1024):
+                    size+=len(chunk)
+                    if size>MAX_ARCHIVE:raise ValueError("Archive exceeds download budget")
+                    h.update(chunk);dest.write(chunk)
+            with path.open("rb") as src:
+                if src.read(4)!=b"PK\x03\x04":raise ValueError("Response is not ZIP")
+            return {"url":url,"bytes":size,"sha256":h.hexdigest(),"previous_attempts":failures}
+        except (OSError,ValueError) as e:
+            failures.append({"url":url,"error":type(e).__name__,"http_status":getattr(e,"code",None)})
+            path.unlink(missing_ok=True)
+    raise RuntimeError("No official archive acquired: "+json.dumps(failures))
 
 def is_test2(path):
     return bool(re.search(r"(?:^|[/\\])(?:2nd[_ -]?test|test[_ -]?2)(?:[/\\.]|$)",path,re.I))

@@ -13,3 +13,7 @@ Alert reference uses median/MAD and fixed positive floors; threshold 6, persiste
 Sources: NASA official catalogue https://data.nasa.gov/dataset/ims-bearings and PCoE https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/ . Official archive https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip . Catalogue references US government works but contributor data originates with IMS; do not infer redistribution rights. No raw source files in GitHub. Software licence pending owner approval.
 
 Score categories /4 each: analytical depth, engineering, practical usefulness, visual design, documentation. Only executed evidence receives credit.
+
+## Initial development evidence
+
+Run 48329354354 passed 12 signal/monitor tests. The deterministic 180-snapshot four-channel fixture produced 84 alerts on the injected degradation channel and zero on the three comparison channels. This is not a detection-rate estimate. The initial official data run 48329354364 failed with HTTP 403 from NASA's listed S3 URL. A second catalogue-listed route (https://data.nasa.gov/docs/legacy/IMS.zip) is now tried only on acquisition failure. No empirical signal findings have been asserted. The replay UI is implemented separately from the acquisition path.
