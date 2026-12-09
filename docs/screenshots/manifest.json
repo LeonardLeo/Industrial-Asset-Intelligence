@@ -1,6 +1,6 @@
 {
-  "source_commit": "3c32900d8a397fafd415d29d91ef19a271dc8d6c",
-  "workflow_run": "48346373602",
+  "source_commit": "2a1ab788940fc23fda81bba94084de824eb08e15",
+  "workflow_run": "48347234464",
   "mode": "synthetic",
   "captures": [
     {
@@ -17,27 +17,27 @@
     },
     {
       "path": "research-record.png",
-      "sha256": "66dbd3f2aae9c86899e8b4228f4515f3b006365cbfaeac4efd560f0526338b8b",
+      "sha256": "e88d5bfee4983a888ae2ca64cd0fae6efb25172e5ba095f8ba366ca54334a74a",
       "width": 1440,
-      "height": 4119
+      "height": 4800
     },
     {
       "path": "research-mobile.png",
-      "sha256": "c958c840ab636a680b7bb30369cee95409ef305889a0239c621214daca41c08d",
+      "sha256": "e50af6a9121765a333dfd990e41375798a5daaba4a63d29e3ae94cf6880e70b4",
       "width": 390,
-      "height": 5189
+      "height": 6042
     },
     {
       "path": "policy-lab.png",
-      "sha256": "28e141b4a9097455530edfc0ff4174189fd58ca2af3a0fbc390132bac575ff81",
+      "sha256": "0c56ade0ded8b27b7225d1ee90327d6198edd16288084e5fad6d96e43ca89dff",
       "width": 1440,
       "height": 2011
     },
     {
       "path": "policy-mobile.png",
-      "sha256": "ee2980660bc30d2539713231c4f171b72c7a7698edd3b7f515c74c372cc9897d",
+      "sha256": "ed65eff8a0c47ba2716564f176227aca084950f7abbdf1b0bb5e6e20ad289131",
       "width": 390,
-      "height": 3012
+      "height": 3049
     }
   ]
 }
