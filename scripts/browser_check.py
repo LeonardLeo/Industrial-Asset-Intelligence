@@ -37,7 +37,11 @@ try:
         assert int(page.locator("#cursor").input_value())>10
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
+            page.wait_for_timeout(180)
+            page.locator("#wave svg").wait_for()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),width
+            if width<=390:
+                assert int(page.locator("#trend svg").get_attribute("viewBox").split()[2])<400
             if width==390:
                 page.locator("#wave svg").wait_for()
                 page.screenshot(path=out/"mobile.png",full_page=True)

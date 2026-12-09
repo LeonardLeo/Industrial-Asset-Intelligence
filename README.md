@@ -14,6 +14,12 @@ Open http://127.0.0.1:8000. Scrub the timeline, select channels, inspect wavefor
 
 The generated four-channel rig is synthetic. Its degradation is injected deliberately to verify the software, not to demonstrate field accuracy.
 
+## Replay workspace
+
+![Synthetic condition replay](docs/screenshots/condition-replay.png)
+
+[Mobile capture](docs/screenshots/mobile.png) · [Capture provenance](docs/screenshots/manifest.json)
+
 ## Real-data research
 
 ```sh

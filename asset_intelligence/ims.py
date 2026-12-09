@@ -56,7 +56,7 @@ def is_test2(path):
 
 def read_archive(path,workspace):
     import libarchive
-    rows={};inventory={"members":0,"expanded_declared_bytes":0,"nested_archives":0,"test2_snapshots":0}
+    rows={};inventory={"members":0,"expanded_declared_bytes":0,"nested_archives":0,"test2_snapshots":0,"sidecars":0,"nested_formats":[]}
     def walk(archive,ancestry="",depth=0):
         if depth>3:raise ValueError("Archive depth exceeded")
         with libarchive.file_reader(str(archive)) as entries:
@@ -66,6 +66,8 @@ def read_archive(path,workspace):
                 if not entry.isfile:continue
                 name=entry.pathname.replace("\\","/")
                 context=ancestry+"/"+name
+                if "__MACOSX" in name.split("/") or name.rsplit("/",1)[-1].startswith("._"):
+                    inventory["sidecars"]+=1;continue
                 size=entry.size
                 if size is None or size<0:raise ValueError("Unknown member size")
                 inventory["expanded_declared_bytes"]+=size
@@ -82,6 +84,10 @@ def read_archive(path,workspace):
                             n+=len(block)
                             if n>MAX_ARCHIVE:raise ValueError("Nested archive exceeds budget")
                             dest.write(block)
+                    with target.open("rb") as stream:magic=stream.read(8)
+                    fmt="zip" if magic.startswith(b"PK") else "7z" if magic.startswith(b"7z\xbc\xaf\x27\x1c") else "rar" if magic.startswith(b"Rar!\x1a\x07") else "gzip" if magic.startswith(b"\x1f\x8b") else "other"
+                    inventory["nested_formats"].append({"format":fmt,"bytes":n})
+                    print(json.dumps({"nested_member":basename,"format":fmt,"bytes":n}),flush=True)
                     try:walk(target,context,depth+1)
                     finally:target.unlink(missing_ok=True)
                 elif is_test2(context) and TIMESTAMP.fullmatch(basename):
@@ -117,7 +123,7 @@ def study(source,rows,inventory):
 
 def main():
     with TemporaryDirectory() as tmp:
-        root=Path(tmp);path=root/"ims.zip";source=acquire(path);rows,inventory=read_archive(path,root)
+        root=Path(tmp);path=root/"ims.zip";source=acquire(path);print(json.dumps({"acquired":source}),flush=True);rows,inventory=read_archive(path,root)
         result=study(source,rows,inventory)
     out=Path("runs/ims-summary.json");out.parent.mkdir(exist_ok=True);out.write_text(json.dumps(result,indent=2,allow_nan=False));print(json.dumps(result,indent=2))
 if __name__=="__main__":main()
