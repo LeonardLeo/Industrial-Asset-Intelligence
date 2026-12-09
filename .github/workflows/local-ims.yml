@@ -2,7 +2,7 @@ name: Local-only real IMS replay verification
 on:
   push:
     branches: ["portfolio/asset-research"]
-    paths: ["asset_intelligence/local_replay.py", "asset_intelligence/signals.py", "asset_intelligence/server.py", "scripts/check_local_ims.py", "scripts/browser_local.py", ".github/workflows/local-ims.yml"]
+    paths: ["asset_intelligence/local_replay.py", "asset_intelligence/signals.py", "asset_intelligence/server.py", "asset_intelligence/cache.py", "scripts/check_local_ims.py", "scripts/browser_local.py", ".github/workflows/local-ims.yml"]
   workflow_dispatch:
 permissions:
   contents: read

@@ -8,6 +8,7 @@ from flask import Flask,abort,jsonify,request
 from .ims import ARCHIVE_SHA
 from .maintenance import compare
 from .regime import decompose
+from .cache import fingerprint,validate_inventory,read_trace
 
 MAX_METADATA=64*1024*1024
 
@@ -29,8 +30,8 @@ def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
         db_path=path.parent/"traces.sqlite"
         if not db_path.is_file() or db_path.is_symlink():raise ValueError("Local trace cache missing or symlinked")
         if len(data["assets"])!=4 or any(len(a["monitor"]["rows"])!=984 for a in data["assets"]):raise ValueError("Unexpected IMS replay inventory")
-        with sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro",uri=True) as db:
-            if db.execute("SELECT count(*) FROM traces").fetchone()[0]!=3936:raise ValueError("Unexpected trace inventory")
+        if data.get("trace_sha256")!=fingerprint(db_path):raise ValueError("Trace cache integrity mismatch; prepare a new replay with the current software")
+        validate_inventory(db_path,data["assets"])
     aligned=[a["monitor"]["rows"] for a in data["assets"]]
     if not aligned or any(len(a)!=len(aligned[0]) for a in aligned):raise ValueError("Unaligned channel inventory")
     if any(any(x["timestamp"]!=y["timestamp"] for x,y in zip(aligned[0],a)) for a in aligned[1:]):raise ValueError("Unaligned timestamps")
@@ -74,10 +75,8 @@ def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
         j,row=found
         if not 0<=index<len(row["monitor"]["rows"]):abort(404)
         if real:
-            with sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro",uri=True) as db:
-                result=db.execute("SELECT payload FROM traces WHERE stamp=? AND channel=?",(row["monitor"]["rows"][index]["timestamp"],j)).fetchone()
-            if result is None:abort(404)
-            return jsonify(json.loads(result[0]))
+            try:return jsonify(read_trace(db_path,row["monitor"]["rows"][index]["timestamp"],j))
+            except (ValueError,sqlite3.Error):abort(503)
         return jsonify(row["traces"][str(index)])
     return app
 

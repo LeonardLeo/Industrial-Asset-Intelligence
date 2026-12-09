@@ -10,9 +10,11 @@ import sqlite3
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory,mkdtemp
+from contextlib import closing
 from .ims import acquire,read_archive,ARCHIVE_SHA,MAX_ARCHIVE,FS,study
 from .monitor import calibrate,forecast
 from .policies import elapsed_forecast
+from .cache import fingerprint
 
 def verify_archive(path):
     h=hashlib.sha256();size=0
@@ -39,7 +41,7 @@ def prepare(destination,archive=None):
                 path=root/"ims.zip";source=acquire(path)
             else:
                 path=Path(archive);source=verify_archive(path)
-            with sqlite3.connect(temp/"traces.sqlite") as db:
+            with closing(sqlite3.connect(temp/"traces.sqlite")) as db, db:
                 db.execute("CREATE TABLE traces (stamp TEXT NOT NULL, channel INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(stamp,channel)) WITHOUT ROWID")
                 def sink(stamp,channel,trace,spectrum,envelope_spectrum):
                     payload=json.dumps({"trace":[[float(f"{v:.7g}") for v in p] for p in trace],
@@ -57,7 +59,7 @@ def prepare(destination,archive=None):
             data={"schema":2,"mode":"ims_local","title":"IMS Test 2 · historical bearing rig","source":source,
                   "sample_rate_hz":FS,"sample_count":20480,"units":"recorded amplitude (unit not confirmed)",
                   "description":"Public IMS experimental vibration data, processed locally. Nominal sampling rate; actual timestamp gaps retained.",
-                  "assets":assets,"trace_count":count}
+                  "assets":assets,"trace_count":count,"trace_sha256":fingerprint(temp/"traces.sqlite")}
             encoded=json.dumps(data,allow_nan=False,separators=(",",":")).encode()
             (temp/"replay.json").write_bytes(encoded)
             (temp/"replay.sha256").write_text(hashlib.sha256(encoded).hexdigest()+"\n")
