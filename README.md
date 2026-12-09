@@ -22,7 +22,7 @@ The generated four-channel rig is synthetic. Its degradation is injected deliber
 
 ## Research record
 
-The local application includes an aggregate research page containing the verified IMS Test 2 baseline (run 48330491460). The official archive hash is pinned to the verified source.
+The local application includes an [aggregate research page screenshot](docs/screenshots/research-record.png) containing the verified IMS Test 2 baseline (run 48330491460). The official archive hash is pinned to the verified source.
 
 To prepare the separate local-only recorded replay, confirm the source terms first:
 
@@ -46,3 +46,14 @@ The optional research run downloads the official IMS archive into temporary stor
 This is experimental research software, not an equipment safety controller. A flagged change does not establish a defect, and a historical run endpoint is not an independently measured failure onset.
 
 [Research plan and release gates](docs/RESEARCH_PLAN.md)
+
+## BuildML forecast benchmark
+
+The optional benchmark uses local Test 2 features, with chronological 60/20/20 source intervals and complete history/target containment in each interval. A validation-only choice among fixed ridge and random-forest candidates is compared with persistence and local linear trend on identical targets. No future window, failure label or endpoint time is an input. Run after preparing the local replay:
+
+```sh
+python -m pip install -r requirements-ml.txt
+python -m asset_intelligence.ml_forecast
+```
+
+Only aggregate errors and model names are exported; no weights or per-record predictions. See [forecast protocol](docs/forecast-protocol.md).

@@ -1,4 +1,4 @@
-name: Publish responsive synthetic replay screenshots
+name: Publish replay and public aggregate research screenshots
 on:
   push:
     branches: ["portfolio/asset-research"]

@@ -7,7 +7,7 @@ from pathlib import Path
 from flask import Flask,abort,jsonify,request
 from .ims import ARCHIVE_SHA
 
-MAX_METADATA=16*1024*1024
+MAX_METADATA=64*1024*1024
 
 def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
     path=Path(path)
@@ -18,6 +18,7 @@ def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
     if data.get("mode")!="synthetic" and not (real and allow_local_ims):raise ValueError("Only generated demonstration or explicitly authorised local IMS replay is supported")
     db_path=None
     if real:
+        if len(raw)>16*1024*1024:raise ValueError("Real replay metadata exceeds limit")
         if data.get("source",{}).get("sha256")!=ARCHIVE_SHA:raise ValueError("Unexpected source archive")
         expected=(path.parent/"replay.sha256").read_text().strip()
         if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError("Replay metadata integrity mismatch")

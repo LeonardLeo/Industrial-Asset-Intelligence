@@ -45,6 +45,18 @@ try:
             if width==390:
                 page.locator("#wave svg").wait_for()
                 page.screenshot(path=out/"mobile.png",full_page=True)
+        page.get_by_role("navigation",name="Application pages").get_by_text("Research record").click()
+        page.locator("#research-body").wait_for()
+        assert "984" in page.locator("#source-metrics").inner_text()
+        assert page.locator("#alerts tr").count()==4
+        assert "440" in page.locator("#alerts tr").first.inner_text()
+        page.screenshot(path=out/"research-record.png",full_page=True)
+        page.set_viewport_size({"width":390,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.screenshot(path=out/"research-mobile.png",full_page=True)
+        page.get_by_role("navigation",name="Application pages").get_by_text("Condition replay").click()
+        page.locator("#wave svg").wait_for()
+        assert "revealed at the end" in page.locator("#forecast").inner_text()
         assert not errors,errors
         assert not external,external
         browser.close()

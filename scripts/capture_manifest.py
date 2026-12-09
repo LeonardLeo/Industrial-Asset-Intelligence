@@ -2,7 +2,7 @@ import hashlib,json,os,shutil,struct
 from pathlib import Path
 dest=Path("docs/screenshots");dest.mkdir(parents=True,exist_ok=True)
 captures=[]
-for name in ("condition-replay.png","mobile.png"):
+for name in ("condition-replay.png","mobile.png","research-record.png","research-mobile.png"):
     src=Path("runs/screenshots")/name
     data=src.read_bytes()
     assert data[:8]==b"\x89PNG\r\n\x1a\n"
