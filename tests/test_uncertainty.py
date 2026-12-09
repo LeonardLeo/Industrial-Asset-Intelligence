@@ -3,7 +3,7 @@ import pytest
 from asset_intelligence.uncertainty import evaluate,quantile,pairs
 
 def fixture(n=600):
-    return [{"timestamp":(datetime(2004,1,1)+timedelta(minutes=10*i)).isoformat(),"rms":1.+.001*i} for i in range(n)]
+    return [{"timestamp":(datetime(2004,1,1)+timedelta(minutes=10*i)).isoformat(),"rms":1.+.125*i} for i in range(n)]
 
 def test_quantile_finite_sample():
     assert quantile(list(range(100)),.9)==90
@@ -14,7 +14,7 @@ def test_constant_trend_coverage():
     assert r["test_count"]==234 and r["calibration_count"]==234
     for level in r["levels"]:
         for k in ("fixed","rolling"):
-            assert level[k]["overall"]["coverage"]>.95
+            assert level[k]["overall"]["coverage"]==1.0
             assert sum(x["count"] for x in level[k]["chronological_thirds"])==234
 
 def test_future_shock_cannot_change_earlier_coverage():
