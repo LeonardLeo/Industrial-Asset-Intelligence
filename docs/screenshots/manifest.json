@@ -1,43 +1,43 @@
 {
-  "source_commit": "7e922a8cc06db882463f7b0460848d863df75803",
-  "workflow_run": "48339928210",
+  "source_commit": "d73d213cc97a4fdbb6a39c2afbaa8efda03540e7",
+  "workflow_run": "48345881646",
   "mode": "synthetic",
   "captures": [
     {
       "path": "condition-replay.png",
-      "sha256": "df0e33f52efb1261eeac5f3bd6d6b1c9af508668aa26edbddde68cd121235586",
+      "sha256": "ace767e3a5abab4ab067de4efeb9624a2b8afe5e80be248ff8bec5a55a956425",
       "width": 1440,
-      "height": 1525
+      "height": 1757
     },
     {
       "path": "mobile.png",
-      "sha256": "5aa82db0a6ab64a2a85cc89417d5ec57364e542fd3c8b1e0066bc47aac2c45cf",
+      "sha256": "377ea2c4899aedcb466bb56b207ec8b620564b785999fee04616d6c847692d0c",
       "width": 390,
-      "height": 2491
+      "height": 2775
     },
     {
       "path": "research-record.png",
-      "sha256": "e7297ea4ecdfb87b7cf6c10ff17527b97d7a443249658aad4595996f6bf7ab13",
+      "sha256": "66dbd3f2aae9c86899e8b4228f4515f3b006365cbfaeac4efd560f0526338b8b",
       "width": 1440,
-      "height": 3111
+      "height": 4119
     },
     {
       "path": "research-mobile.png",
-      "sha256": "7d0c081cfed4d5c8b20a7ed9355d04167d808b386764cc28c1bb7abc870ca8be",
+      "sha256": "c958c840ab636a680b7bb30369cee95409ef305889a0239c621214daca41c08d",
       "width": 390,
-      "height": 4120
+      "height": 5189
     },
     {
       "path": "policy-lab.png",
-      "sha256": "bfc33b4ffd123a7edf85b176e479cafb5ec2a6b84246e17439fef65310c954e4",
+      "sha256": "d7e1836e5f3439ca1899fc98b1cb85cdb97cb3ea07be632361f5941ae0d50ee0",
       "width": 1440,
       "height": 1762
     },
     {
       "path": "policy-mobile.png",
-      "sha256": "25f45f6acc4aef513c5aa17f3c313b488bb0aa28e203a6c8aa4f298b80926fde",
+      "sha256": "22df86bebcf8fb64f248c7e6fa03c131006fe385947015a8cb421d41927165ae",
       "width": 390,
-      "height": 2851
+      "height": 2599
     }
   ]
 }
