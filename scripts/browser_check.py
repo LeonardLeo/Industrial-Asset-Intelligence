@@ -20,6 +20,7 @@ try:
         page.locator("#wave svg").wait_for()
         assert page.locator("#index").inner_text()=="1 / 180"
         assert page.locator("#signal-state").inner_text().lower()=="reference"
+        expect(page.locator("#regime-current")).to_contain_text("scores withheld")
         page.locator("#latest").click()
         assert page.locator("#index").inner_text()=="180 / 180"
         assert page.locator("#signal-state").inner_text().lower()=="alert"
@@ -28,6 +29,8 @@ try:
         page.locator("#frequency-range").select_option("500")
         expect(page.locator("#spectrum-summary")).to_contain_text("Envelope spectrum · 0–500 Hz")
         assert page.locator("#band-comparison progress").count()==8
+        assert page.locator("#regime-current progress").count()==4
+        expect(page.locator("#regime-current")).to_contain_text("Shared rig score")
         page.screenshot(path=out/"condition-replay.png",full_page=True)
         page.get_by_role("button",name="Previous snapshot").click()
         assert page.locator("#index").inner_text()=="179 / 180"

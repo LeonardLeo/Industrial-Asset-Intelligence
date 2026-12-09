@@ -7,6 +7,7 @@ from pathlib import Path
 from flask import Flask,abort,jsonify,request
 from .ims import ARCHIVE_SHA
 from .maintenance import compare
+from .regime import decompose
 
 MAX_METADATA=64*1024*1024
 
@@ -30,6 +31,11 @@ def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
         if len(data["assets"])!=4 or any(len(a["monitor"]["rows"])!=984 for a in data["assets"]):raise ValueError("Unexpected IMS replay inventory")
         with sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro",uri=True) as db:
             if db.execute("SELECT count(*) FROM traces").fetchone()[0]!=3936:raise ValueError("Unexpected trace inventory")
+    aligned=[a["monitor"]["rows"] for a in data["assets"]]
+    if not aligned or any(len(a)!=len(aligned[0]) for a in aligned):raise ValueError("Unaligned channel inventory")
+    if any(any(x["timestamp"]!=y["timestamp"] for x,y in zip(aligned[0],a)) for a in aligned[1:]):raise ValueError("Unaligned timestamps")
+    ref=data["assets"][0]["monitor"]["reference_count"]
+    regime=decompose(list(zip(*aligned)),ref)
     app=Flask(__name__,static_folder="web",static_url_path="/static")
     @app.before_request
     def guard():
@@ -54,6 +60,11 @@ def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
             result=compare(row["monitor"]["rows"],row["monitor"]["reference_count"],request.args.get("method","four_feature_max"),int(request.args.get("threshold",6)),int(request.args.get("persistence",3)),float(request.args.get("inspection_cost",150)),float(request.args.get("inspection_hours",1)),float(request.args.get("downtime_rate",200)))
         except (ValueError,TypeError,OverflowError):abort(400)
         return jsonify({"mode":data["mode"],"asset":asset,**result})
+    @app.get("/api/regime/<int:index>")
+    def regime_at(index):
+        if not 0<=index<len(aligned[0]):abort(404)
+        if index<ref:return jsonify({"state":"reference","index":index,"shared":None,"relative":None})
+        return jsonify({"state":"calibrated","index":index,"shared":float(regime["shared_score"][index]),"relative":[float(x) for x in regime["relative_score"][index]]})
     @app.get("/api/replay")
     def replay():return jsonify({**data,"assets":[{k:v for k,v in a.items() if k!="traces"} for a in data["assets"]]})
     @app.get("/api/trace/<asset>/<int:index>")

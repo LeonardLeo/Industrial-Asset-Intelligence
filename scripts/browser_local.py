@@ -17,11 +17,13 @@ try:
         p.locator("#wave svg").wait_for()
         expect(p.locator("#mode-label")).to_have_text("LOCAL IMS TEST 2")
         expect(p.locator("#index")).to_have_text("1 / 984")
+        expect(p.locator("#regime-current")).to_contain_text("scores withheld")
         p.locator("#cursor").fill("500")
         p.locator(".channel").nth(2).click()
         p.locator("#spectrum-mode").select_option("envelope_spectrum")
         p.locator("#frequency-range").select_option("500")
         expect(p.locator("#spectrum-summary")).to_contain_text("Envelope spectrum · 0–500 Hz")
+        assert p.locator("#regime-current progress").count()==4
         p.locator("#latest").click()
         expect(p.locator("#index")).to_have_text("984 / 984")
         expect(p.locator("#elapsed")).to_contain_text("One-hour targets")
