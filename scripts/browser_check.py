@@ -1,0 +1,47 @@
+from pathlib import Path
+import subprocess,sys,time,urllib.request
+from playwright.sync_api import sync_playwright
+
+out=Path("runs/screenshots");out.mkdir(parents=True,exist_ok=True)
+server=subprocess.Popen([sys.executable,"-m","asset_intelligence.server"])
+try:
+    for _ in range(50):
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8000/") as r:
+                if r.status==200:break
+        except OSError:time.sleep(.2)
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch()
+        page=browser.new_page(viewport={"width":1440,"height":1000})
+        errors=[];external=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.on("request",lambda r:external.append(r.url) if not r.url.startswith("http://127.0.0.1:8000/") else None)
+        page.goto("http://127.0.0.1:8000/")
+        page.locator("#wave svg").wait_for()
+        assert page.locator("#index").inner_text()=="1 / 180"
+        assert page.locator("#signal-state").inner_text()=="reference"
+        page.locator("#latest").click()
+        assert page.locator("#index").inner_text()=="180 / 180"
+        assert page.locator("#signal-state").inner_text()=="alert"
+        page.wait_for_timeout(300)
+        page.screenshot(path=out/"condition-replay.png",full_page=True)
+        page.get_by_role("button",name="Previous snapshot").click()
+        assert page.locator("#index").inner_text()=="179 / 180"
+        page.locator(".channel").nth(1).click()
+        assert page.locator(".channel").nth(1).get_attribute("aria-pressed")=="true"
+        page.locator("#cursor").fill("10")
+        assert page.locator("#index").inner_text()=="11 / 180"
+        page.get_by_role("button",name="Play replay").click()
+        page.wait_for_timeout(600)
+        page.get_by_role("button",name="Pause replay").click()
+        assert int(page.locator("#cursor").input_value())>10
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),width
+            if width==390:page.screenshot(path=out/"mobile.png",full_page=True)
+        assert not errors,errors
+        assert not external,external
+        browser.close()
+    print("Browser replay, trace, channel selection, playback, four widths and network boundaries passed")
+finally:
+    server.terminate();server.wait(timeout=10)

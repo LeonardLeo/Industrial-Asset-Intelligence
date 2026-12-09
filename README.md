@@ -7,7 +7,10 @@ Vibration measurements offer a way to investigate changes in rotating equipment 
 ```sh
 python -m pip install -r requirements.txt
 python -m asset_intelligence.demo
+python -m asset_intelligence.server
 ```
+
+Open http://127.0.0.1:8000. Scrub the timeline, select channels, inspect waveforms and spectra, compare the reference-calibrated alert evidence and review retrospective forecasting errors.
 
 The generated four-channel rig is synthetic. Its degradation is injected deliberately to verify the software, not to demonstrate field accuracy.
 
