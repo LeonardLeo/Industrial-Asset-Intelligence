@@ -1,19 +1,19 @@
 {
-  "source_commit": "d73d213cc97a4fdbb6a39c2afbaa8efda03540e7",
-  "workflow_run": "48345881646",
+  "source_commit": "3c32900d8a397fafd415d29d91ef19a271dc8d6c",
+  "workflow_run": "48346373602",
   "mode": "synthetic",
   "captures": [
     {
       "path": "condition-replay.png",
-      "sha256": "ace767e3a5abab4ab067de4efeb9624a2b8afe5e80be248ff8bec5a55a956425",
+      "sha256": "7dc40ea98a0bee126884c073351377c42b4f1ad760f6970c9aa8fd179495428a",
       "width": 1440,
-      "height": 1757
+      "height": 1791
     },
     {
       "path": "mobile.png",
-      "sha256": "377ea2c4899aedcb466bb56b207ec8b620564b785999fee04616d6c847692d0c",
+      "sha256": "4e3c6c5eb438e54d7cc197c134e03380d6b421de86507efae1d448934a484690",
       "width": 390,
-      "height": 2775
+      "height": 2808
     },
     {
       "path": "research-record.png",
@@ -29,15 +29,15 @@
     },
     {
       "path": "policy-lab.png",
-      "sha256": "d7e1836e5f3439ca1899fc98b1cb85cdb97cb3ea07be632361f5941ae0d50ee0",
+      "sha256": "28e141b4a9097455530edfc0ff4174189fd58ca2af3a0fbc390132bac575ff81",
       "width": 1440,
-      "height": 1762
+      "height": 2011
     },
     {
       "path": "policy-mobile.png",
-      "sha256": "22df86bebcf8fb64f248c7e6fa03c131006fe385947015a8cb421d41927165ae",
+      "sha256": "ee2980660bc30d2539713231c4f171b72c7a7698edd3b7f515c74c372cc9897d",
       "width": 390,
-      "height": 2599
+      "height": 3012
     }
   ]
 }
