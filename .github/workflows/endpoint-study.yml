@@ -1,0 +1,28 @@
+name: Test 3 endpoint sensitivity research
+on:
+  push:
+    branches: ["portfolio/endpoint-sensitivity"]
+    paths: ["asset_intelligence/endpoint_study.py", ".github/workflows/endpoint-study.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-data.txt pytest==8.4.2
+      - run: python -m pytest -q tests/test_endpoint.py
+      - run: python -m asset_intelligence.endpoint_study
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: endpoint-aggregate
+          path: runs/endpoint-study.json
+          if-no-files-found: error
