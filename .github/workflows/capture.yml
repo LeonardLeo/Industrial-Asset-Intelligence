@@ -1,4 +1,4 @@
-name: Publish regime-inclusive inspection and policy evidence
+name: Publish refined policy comparison and replay evidence
 on:
   push:
     branches: ["portfolio/asset-research"]

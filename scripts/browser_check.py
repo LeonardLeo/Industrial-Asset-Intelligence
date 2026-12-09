@@ -75,6 +75,11 @@ try:
         page.get_by_role("button",name="Evaluate scenario").click()
         expect(page.locator("#selection")).to_contain_text("RMS only / 8")
         assert page.locator(".selected-policy").count()==1
+        assert page.locator("#policy-comparison progress").count()==6
+        page.locator("#grid-filter").select_option("rms_only")
+        assert page.locator("#policy-table tr").count()==12
+        page.locator("#grid-filter").select_option("all")
+        assert page.locator("#policy-table tr").count()==24
         page.set_viewport_size({"width":1440,"height":1000})
         page.screenshot(path=out/"policy-lab.png",full_page=True)
         with page.expect_download() as download:
@@ -83,6 +88,10 @@ try:
         scenario=json.loads(Path(download.value.path()).read_text())
         assert scenario["assumptions"]["inspection_cost"]==250
         assert scenario["selected"]["method"]=="rms_only"
+        page.locator("#inspection_cost").fill("300")
+        assert page.locator("#export").is_disabled()
+        page.get_by_role("button",name="Evaluate scenario").click()
+        expect(page.locator("#export")).to_be_enabled()
         page.set_viewport_size({"width":390,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.screenshot(path=out/"policy-mobile.png",full_page=True)
