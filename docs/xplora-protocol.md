@@ -1,0 +1,3 @@
+# Xplora data readiness audit
+
+Use the published Xplora Automated EDA library at the pinned source commit, not the unrelated main Xplora library. Profile five derived signal statistics grouped by the 16 distinct run/channel series. Use the same primary intervals as the multi-run study. Request exact 10-minute and 60-minute lag matches and compare its returned counts, duplicate checks, off-grid gaps and long gaps with a separate timestamp-set oracle. Do not join different series or impute missing observations. Retain only aggregate counts and RMS associations, not the complete profile or row-level data. This evaluates the suitability of the library for temporal data quality, not predictive performance. Optional dependency, separate execution gate.
