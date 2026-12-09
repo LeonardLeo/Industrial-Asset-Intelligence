@@ -1,0 +1,113 @@
+"""Acquire the official IMS archive and analyse test 2 without bulk extraction.
+
+No source signals are published. Nested archives are copied to bounded temporary
+files only; member paths are never used as destination paths.
+"""
+import hashlib
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import Request,urlopen
+import numpy as np
+from .signals import analyse
+from .monitor import calibrate,forecast
+
+URL="https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip"
+MAX_ARCHIVE=3*1024**3
+MAX_EXPANDED=12*1024**3
+MAX_MEMBER=8*1024**2
+TIMESTAMP=re.compile(r"^\d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2}\.\d{2}$")
+NESTED=(".zip",".rar",".7z",".tar",".gz")
+FS=20000
+
+def parse_snapshot(raw):
+    if len(raw)>MAX_MEMBER:raise ValueError("Snapshot exceeds limit")
+    text=raw.decode("ascii")
+    lines=text.splitlines()
+    if len(lines)!=20480:raise ValueError("Unexpected sample count")
+    if any(len(line.split())!=4 for line in lines):raise ValueError("Unexpected channel count")
+    a=np.loadtxt(lines,dtype=np.float64)
+    if a.shape!=(20480,4) or not np.isfinite(a).all():raise ValueError("Invalid snapshot")
+    return a
+
+def acquire(path):
+    h=hashlib.sha256();size=0
+    with urlopen(Request(URL,headers={"User-Agent":"Industrial Asset Intelligence research"}),timeout=60) as r, path.open("xb") as dest:
+        while chunk:=r.read(1024*1024):
+            size+=len(chunk)
+            if size>MAX_ARCHIVE:raise ValueError("Archive exceeds download budget")
+            h.update(chunk);dest.write(chunk)
+    return {"url":URL,"bytes":size,"sha256":h.hexdigest()}
+
+def is_test2(path):
+    return bool(re.search(r"(?:^|[/\\])(?:2nd[_ -]?test|test[_ -]?2)(?:[/\\.]|$)",path,re.I))
+
+def read_archive(path,workspace):
+    import libarchive
+    rows={};inventory={"members":0,"expanded_declared_bytes":0,"nested_archives":0,"test2_snapshots":0}
+    def walk(archive,ancestry="",depth=0):
+        if depth>3:raise ValueError("Archive depth exceeded")
+        with libarchive.file_reader(str(archive)) as entries:
+            for entry in entries:
+                inventory["members"]+=1
+                if inventory["members"]>30000:raise ValueError("Member budget exceeded")
+                if not entry.isfile:continue
+                name=entry.pathname.replace("\\","/")
+                context=ancestry+"/"+name
+                size=entry.size
+                if size is None or size<0:raise ValueError("Unknown member size")
+                inventory["expanded_declared_bytes"]+=size
+                if inventory["expanded_declared_bytes"]>MAX_EXPANDED:raise ValueError("Expansion budget exceeded")
+                basename=name.rsplit("/",1)[-1]
+                if name.lower().endswith(NESTED):
+                    # Skip named runs 1 and 3; descend generic containers.
+                    if re.search(r"(?:^|/)(?:1st[_ -]?test|3rd[_ -]?test)(?:[/.]|$)",context,re.I):continue
+                    inventory["nested_archives"]+=1
+                    target=workspace/f"nested-{inventory['nested_archives']}"
+                    n=0
+                    with target.open("xb") as dest:
+                        for block in entry.get_blocks():
+                            n+=len(block)
+                            if n>MAX_ARCHIVE:raise ValueError("Nested archive exceeds budget")
+                            dest.write(block)
+                    try:walk(target,context,depth+1)
+                    finally:target.unlink(missing_ok=True)
+                elif is_test2(context) and TIMESTAMP.fullmatch(basename):
+                    if size>MAX_MEMBER:raise ValueError("Snapshot exceeds limit")
+                    raw=bytearray()
+                    for block in entry.get_blocks():
+                        raw.extend(block)
+                        if len(raw)>MAX_MEMBER:raise ValueError("Snapshot exceeds read limit")
+                    stamp=datetime.strptime(basename,"%Y.%m.%d.%H.%M.%S").isoformat()
+                    if stamp in rows:raise ValueError("Duplicate snapshot timestamp")
+                    a=parse_snapshot(bytes(raw))
+                    rows[stamp]=[analyse(a[:,j],FS) for j in range(4)]
+                    inventory["test2_snapshots"]+=1
+    walk(path)
+    if len(rows)!=984:raise ValueError(f"Expected 984 test-2 snapshots, found {len(rows)}; inventory={inventory}")
+    return rows,inventory
+
+def study(source,rows,inventory):
+    assets=[]
+    timestamps=sorted(rows)
+    for j in range(4):
+        series=[{"timestamp":t,**rows[t][j]} for t in timestamps]
+        monitor=calibrate(series,100)
+        alerts=[r for r in monitor["rows"] if r["state"]=="alert"]
+        assets.append({"channel":j+1,"first_alert":alerts[0]["timestamp"] if alerts else None,
+                       "alert_snapshots":len(alerts),"forecast":forecast(series),
+                       "initial_median_rms":float(np.median([r["rms"] for r in series[:100]])),
+                       "final_median_rms":float(np.median([r["rms"] for r in series[-20:]]))})
+    return {"source":source,"inventory":inventory,"run":"IMS test 2","sample_rate_hz_nominal":FS,
+            "samples_per_snapshot":20480,"channels":4,"first_timestamp":timestamps[0],"last_timestamp":timestamps[-1],
+            "reference_count":100,"threshold":6,"persistence":3,"assets":assets,
+            "scope":"Reference interval assumed relatively healthy, not independently labelled. Alerts are screening observations. Final snapshot is not an exact failure time. Forecast horizon is six snapshots, not fixed elapsed time. Single-run descriptive baseline; no cross-machine generalisation."}
+
+def main():
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp);path=root/"ims.zip";source=acquire(path);rows,inventory=read_archive(path,root)
+        result=study(source,rows,inventory)
+    out=Path("runs/ims-summary.json");out.parent.mkdir(exist_ok=True);out.write_text(json.dumps(result,indent=2,allow_nan=False));print(json.dumps(result,indent=2))
+if __name__=="__main__":main()
