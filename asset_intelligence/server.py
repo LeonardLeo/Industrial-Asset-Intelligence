@@ -1,11 +1,31 @@
-"""Loopback-only synthetic replay; no uploads or machine control."""
+"""Loopback-only historical replay. No upload endpoints or machine control."""
+import argparse
+import hashlib
 import json
+import sqlite3
 from pathlib import Path
 from flask import Flask,abort,jsonify,request
+from .ims import ARCHIVE_SHA
 
-def create_app(path=Path("runs/demo.json")):
-    data=json.loads(path.read_text())
-    if data.get("mode")!="synthetic":raise ValueError("Only generated synthetic demonstration is supported")
+MAX_METADATA=16*1024*1024
+
+def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
+    path=Path(path)
+    with path.open("rb") as stream:raw=stream.read(MAX_METADATA+1)
+    if len(raw)>MAX_METADATA:raise ValueError("Replay metadata exceeds limit")
+    data=json.loads(raw)
+    real=data.get("mode")=="ims_local"
+    if data.get("mode")!="synthetic" and not (real and allow_local_ims):raise ValueError("Only generated demonstration or explicitly authorised local IMS replay is supported")
+    db_path=None
+    if real:
+        if data.get("source",{}).get("sha256")!=ARCHIVE_SHA:raise ValueError("Unexpected source archive")
+        expected=(path.parent/"replay.sha256").read_text().strip()
+        if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError("Replay metadata integrity mismatch")
+        db_path=path.parent/"traces.sqlite"
+        if not db_path.is_file() or db_path.is_symlink():raise ValueError("Local trace cache missing or symlinked")
+        if len(data["assets"])!=4 or any(len(a["monitor"]["rows"])!=984 for a in data["assets"]):raise ValueError("Unexpected IMS replay inventory")
+        with sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro",uri=True) as db:
+            if db.execute("SELECT count(*) FROM traces").fetchone()[0]!=3936:raise ValueError("Unexpected trace inventory")
     app=Flask(__name__,static_folder="web",static_url_path="/static")
     @app.before_request
     def guard():
@@ -18,14 +38,27 @@ def create_app(path=Path("runs/demo.json")):
         return response
     @app.get("/")
     def index():return app.send_static_file("index.html")
+    @app.get("/research")
+    def research():return app.send_static_file("research.html")
     @app.get("/api/replay")
-    def replay():
-        return jsonify({**data,"assets":[{k:v for k,v in a.items() if k!="traces"} for a in data["assets"]]})
+    def replay():return jsonify({**data,"assets":[{k:v for k,v in a.items() if k!="traces"} for a in data["assets"]]})
     @app.get("/api/trace/<asset>/<int:index>")
     def trace(asset,index):
-        row=next((a for a in data["assets"] if a["id"]==asset),None)
-        if row is None or str(index) not in row["traces"]:abort(404)
+        found=next(((j,a) for j,a in enumerate(data["assets"]) if a["id"]==asset),None)
+        if found is None:abort(404)
+        j,row=found
+        if not 0<=index<len(row["monitor"]["rows"]):abort(404)
+        if real:
+            with sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro",uri=True) as db:
+                result=db.execute("SELECT payload FROM traces WHERE stamp=? AND channel=?",(row["monitor"]["rows"][index]["timestamp"],j)).fetchone()
+            if result is None:abort(404)
+            return jsonify(json.loads(result[0]))
         return jsonify(row["traces"][str(index)])
     return app
 
-if __name__=="__main__":create_app().run(host="127.0.0.1",port=8000,debug=False)
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--local-ims",type=Path,help="Explicitly enable a locally prepared IMS replay directory")
+    args=p.parse_args()
+    path=args.local_ims/"replay.json" if args.local_ims else Path("runs/demo.json")
+    create_app(path,allow_local_ims=args.local_ims is not None).run(host="127.0.0.1",port=8000,debug=False)

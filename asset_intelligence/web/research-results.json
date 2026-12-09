@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "source_commit": "0c673fbbdcaa6be2f65ebe1b395c60777bb9b780",
+  "workflow_run": 48330491460,
+  "aggregate": {
+    "source": {
+      "url": "https://data.nasa.gov/docs/legacy/IMS.zip",
+      "bytes": 1061902801,
+      "sha256": "6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2",
+      "previous_attempts": [
+        {
+          "url": "https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip",
+          "error": "HTTPError",
+          "http_status": 403
+        }
+      ]
+    },
+    "inventory": {
+      "members": 995,
+      "expanded_declared_bytes": 1606214459,
+      "nested_archives": 1,
+      "test2_snapshots": 984,
+      "sidecars": 5,
+      "nested_formats": [
+        {
+          "format": "rar",
+          "bytes": 85581092
+        }
+      ]
+    },
+    "run": "IMS test 2",
+    "sample_rate_hz_nominal": 20000,
+    "samples_per_snapshot": 20480,
+    "channels": 4,
+    "first_timestamp": "2004-02-12T10:32:39",
+    "last_timestamp": "2004-02-19T06:22:39",
+    "reference_count": 100,
+    "threshold": 6,
+    "persistence": 3,
+    "assets": [
+      {
+        "channel": 1,
+        "first_alert": "2004-02-16T05:12:39",
+        "alert_snapshots": 440,
+        "forecast": {
+          "horizon_snapshots": 6,
+          "window": 12,
+          "test_targets": 296,
+          "first_target_index": 688,
+          "persistence": {
+            "mae": 0.021554069295765026,
+            "rmse": 0.05826258063115931
+          },
+          "local_trend": {
+            "mae": 0.02608637277884524,
+            "rmse": 0.06865403724991632
+          }
+        },
+        "initial_median_rms": 0.07765955594342565,
+        "final_median_rms": 0.3793279592017855
+      },
+      {
+        "channel": 2,
+        "first_alert": "2004-02-18T14:22:39",
+        "alert_snapshots": 95,
+        "forecast": {
+          "horizon_snapshots": 6,
+          "window": 12,
+          "test_targets": 296,
+          "first_target_index": 688,
+          "persistence": {
+            "mae": 0.0049209178910251585,
+            "rmse": 0.01697429850018653
+          },
+          "local_trend": {
+            "mae": 0.00472116194576243,
+            "rmse": 0.01716877192732474
+          }
+        },
+        "initial_median_rms": 0.09541172633308602,
+        "final_median_rms": 0.17213547649671862
+      },
+      {
+        "channel": 3,
+        "first_alert": "2004-02-18T17:22:39",
+        "alert_snapshots": 77,
+        "forecast": {
+          "horizon_snapshots": 6,
+          "window": 12,
+          "test_targets": 296,
+          "first_target_index": 688,
+          "persistence": {
+            "mae": 0.005241188340436533,
+            "rmse": 0.015422366534740262
+          },
+          "local_trend": {
+            "mae": 0.005334331974629091,
+            "rmse": 0.016657045428435106
+          }
+        },
+        "initial_median_rms": 0.1048962303231345,
+        "final_median_rms": 0.16074404557975336
+      },
+      {
+        "channel": 4,
+        "first_alert": "2004-02-17T07:52:39",
+        "alert_snapshots": 200,
+        "forecast": {
+          "horizon_snapshots": 6,
+          "window": 12,
+          "test_targets": 296,
+          "first_target_index": 688,
+          "persistence": {
+            "mae": 0.0035671718715562396,
+            "rmse": 0.01309372319329985
+          },
+          "local_trend": {
+            "mae": 0.0037549697707559906,
+            "rmse": 0.013614073528749892
+          }
+        },
+        "initial_median_rms": 0.055618991694681416,
+        "final_median_rms": 0.12171794468197628
+      }
+    ],
+    "scope": "Reference interval assumed relatively healthy, not independently labelled. Alerts are screening observations. Final snapshot is not an exact failure time. Forecast horizon is six snapshots, not fixed elapsed time. Single-run descriptive baseline; no cross-machine generalisation."
+  }
+}

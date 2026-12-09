@@ -20,6 +20,20 @@ The generated four-channel rig is synthetic. Its degradation is injected deliber
 
 [Mobile capture](docs/screenshots/mobile.png) · [Capture provenance](docs/screenshots/manifest.json)
 
+## Research record
+
+The local application includes an aggregate research page containing the verified IMS Test 2 baseline (run 48330491460). The official archive hash is pinned to the verified source.
+
+To prepare the separate local-only recorded replay, confirm the source terms first:
+
+```sh
+python -m pip install -r requirements-data.txt
+python -m asset_intelligence.local_replay --confirm-source-terms
+python -m asset_intelligence.server --local-ims runs/ims-replay
+```
+
+An existing copy of the official archive can be supplied with `--archive /path/to/IMS.zip`. Its digest must match. The ignored local replay directory contains derived signal envelopes, spectra and features, not raw vibration files. Do not commit or upload this directory. The browser is loopback-only and does not control equipment.
+
 ## Real-data research
 
 ```sh
