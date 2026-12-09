@@ -31,3 +31,11 @@ def test_regime_reconciliation():
     assert [x["test_run"] for x in r["transfer"]]==[3,1,2]
     assert sum(x["test_model"]["mae"]<x["test_persistence"]["mae"] for x in r["transfer"])==1
     assert sum(len(x["channels"]) for x in r["regime"])==16
+
+def test_uncertainty_snapshot():
+    d=json.loads((Path(__file__).parents[1]/"asset_intelligence/web/research-results.json").read_text())
+    for ch in d["uncertainty"]["aggregate"]["channels"]:
+        assert ch["calibration_count"]==ch["test_count"]==388
+        q=next(x for x in ch["levels"] if x["nominal_coverage"]==.9)
+        assert q["fixed"]["overall"]["coverage"]<q["rolling"]["overall"]["coverage"]<.9
+        assert q["rolling"]["overall"]["mean_width"]>q["fixed"]["overall"]["mean_width"]

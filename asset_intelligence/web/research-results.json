@@ -2134,5 +2134,686 @@
       ],
       "scope": "Three rotations with entire experiment held out; training/validation/test use different runs. Target log RMS relative to initial 100 local observations; not RUL. Local reference assumed available before forecasts. Common and relative monitoring are separate descriptive views; no ground-truth diagnosis, no external rig generalisation."
     }
+  },
+  "uncertainty": {
+    "workflow_run": 48346515704,
+    "source_commit": "a04fe9073e6d6e262216337a2c1feabe03282185",
+    "aggregate": {
+      "source_sha256": "6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2",
+      "inventory": {
+        "members": 995,
+        "expanded_declared_bytes": 1606214459,
+        "nested_archives": 1,
+        "sidecars": 5,
+        "nested_formats": [
+          {
+            "format": "rar",
+            "bytes": 85581092
+          }
+        ],
+        "run": 2,
+        "snapshots": 984,
+        "test2_snapshots": 984
+      },
+      "channels": [
+        {
+          "channel": 1,
+          "calibration_count": 388,
+          "test_count": 388,
+          "calibration_origin_start": 196,
+          "test_origin_start": 590,
+          "rolling_window": 100,
+          "levels": [
+            {
+              "nominal_coverage": 0.8,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.27835051546391754,
+                  "mean_width": 0.003832185946918365
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.5384615384615384,
+                    "mean_width": 0.003832185946918365
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.20930232558139536,
+                    "mean_width": 0.003832185946918365
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.08527131782945736,
+                    "mean_width": 0.003832185946918365
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.6494845360824743,
+                  "mean_width": 0.021592057788363008
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.6923076923076923,
+                    "mean_width": 0.005608589210498922
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.7364341085271318,
+                    "mean_width": 0.018498737356110042
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.5193798449612403,
+                    "mean_width": 0.040792749655672804
+                  }
+                ]
+              }
+            },
+            {
+              "nominal_coverage": 0.9,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.35051546391752575,
+                  "mean_width": 0.005092088656475979
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.676923076923077,
+                    "mean_width": 0.005092088656475979
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.23255813953488372,
+                    "mean_width": 0.005092088656475979
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.13953488372093023,
+                    "mean_width": 0.005092088656475979
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.7783505154639175,
+                  "mean_width": 0.03165817242693103
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8384615384615385,
+                    "mean_width": 0.008117392892666338
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.8604651162790697,
+                    "mean_width": 0.024639532643313998
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.6356589147286822,
+                    "mean_width": 0.06240007840786907
+                  }
+                ]
+              }
+            },
+            {
+              "nominal_coverage": 0.95,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.43041237113402064,
+                  "mean_width": 0.00635197355356687
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.7692307692307693,
+                    "mean_width": 0.00635197355356687
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.37209302325581395,
+                    "mean_width": 0.00635197355356687
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.14728682170542637,
+                    "mean_width": 0.00635197355356687
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.8685567010309279,
+                  "mean_width": 0.0651707229137437
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8923076923076924,
+                    "mean_width": 0.021805026731235046
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9534883720930233,
+                    "mean_width": 0.08636273605511435
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.7596899224806202,
+                    "mean_width": 0.08768057414234301
+                  }
+                ]
+              }
+            }
+          ],
+          "scope": "Persistence centre, one-hour target within ten-minute tolerance. Fixed residual interval versus last 100 matured residuals. Test observations may update rolling calibration only when their target is available. Nonnegative lower bound. Coverage is empirical, not a guarantee."
+        },
+        {
+          "channel": 2,
+          "calibration_count": 388,
+          "test_count": 388,
+          "calibration_origin_start": 196,
+          "test_origin_start": 590,
+          "rolling_window": 100,
+          "levels": [
+            {
+              "nominal_coverage": 0.8,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.6469072164948454,
+                  "mean_width": 0.0031034398369886307
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8384615384615385,
+                    "mean_width": 0.0031034398369886307
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.7906976744186046,
+                    "mean_width": 0.0031034398369886307
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.31007751937984496,
+                    "mean_width": 0.0031034398369886307
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.6623711340206185,
+                  "mean_width": 0.004131211175295242
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.7923076923076923,
+                    "mean_width": 0.002831151186393836
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.7906976744186046,
+                    "mean_width": 0.003105779148823711
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.40310077519379844,
+                    "mean_width": 0.0064667811750782666
+                  }
+                ]
+              }
+            },
+            {
+              "nominal_coverage": 0.9,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.7139175257731959,
+                  "mean_width": 0.003988070025792045
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.9,
+                    "mean_width": 0.003988070025792045
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.8914728682170543,
+                    "mean_width": 0.003988070025792045
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.3488372093023256,
+                    "mean_width": 0.003988070025792045
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.7912371134020618,
+                  "mean_width": 0.006130483925809662
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8692307692307693,
+                    "mean_width": 0.003905006979222682
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9147286821705426,
+                    "mean_width": 0.004480554345725151
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.5891472868217055,
+                    "mean_width": 0.010023142211757024
+                  }
+                ]
+              }
+            },
+            {
+              "nominal_coverage": 0.95,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.7422680412371134,
+                  "mean_width": 0.004528910504468048
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.9076923076923077,
+                    "mean_width": 0.004528910504468048
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9302325581395349,
+                    "mean_width": 0.004528910504468048
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.3875968992248062,
+                    "mean_width": 0.004528910504468047
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.8505154639175257,
+                  "mean_width": 0.008563464432196497
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.9153846153846154,
+                    "mean_width": 0.004763227339182036
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9689922480620154,
+                    "mean_width": 0.005761123902789536
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.6666666666666666,
+                    "mean_width": 0.015195501256889348
+                  }
+                ]
+              }
+            }
+          ],
+          "scope": "Persistence centre, one-hour target within ten-minute tolerance. Fixed residual interval versus last 100 matured residuals. Test observations may update rolling calibration only when their target is available. Nonnegative lower bound. Coverage is empirical, not a guarantee."
+        },
+        {
+          "channel": 3,
+          "calibration_count": 388,
+          "test_count": 388,
+          "calibration_origin_start": 196,
+          "test_origin_start": 590,
+          "rolling_window": 100,
+          "levels": [
+            {
+              "nominal_coverage": 0.8,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.6907216494845361,
+                  "mean_width": 0.005261455899744972
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8,
+                    "mean_width": 0.005261455899744971
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.8837209302325582,
+                    "mean_width": 0.005261455899744971
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.3875968992248062,
+                    "mean_width": 0.005261455899744971
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.6932989690721649,
+                  "mean_width": 0.0059313745607447385
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8,
+                    "mean_width": 0.00528615496329109
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.8527131782945736,
+                    "mean_width": 0.00477586510019957
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.4263565891472868,
+                    "mean_width": 0.007737105321049399
+                  }
+                ]
+              }
+            },
+            {
+              "nominal_coverage": 0.9,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.7783505154639175,
+                  "mean_width": 0.007136922070430317
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.9230769230769231,
+                    "mean_width": 0.007136922070430318
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9457364341085271,
+                    "mean_width": 0.007136922070430318
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.46511627906976744,
+                    "mean_width": 0.007136922070430318
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.8067010309278351,
+                  "mean_width": 0.008617919294544195
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.9076923076923077,
+                    "mean_width": 0.0068489616806189785
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9224806201550387,
+                    "mean_width": 0.006485812047384868
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.5891472868217055,
+                    "mean_width": 0.012532697005349086
+                  }
+                ]
+              }
+            },
+            {
+              "nominal_coverage": 0.95,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.8324742268041238,
+                  "mean_width": 0.008647963721514496
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.9692307692307692,
+                    "mean_width": 0.008647963721514496
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9844961240310077,
+                    "mean_width": 0.008647963721514496
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.5426356589147286,
+                    "mean_width": 0.008647963721514496
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.865979381443299,
+                  "mean_width": 0.01128066760479374
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.9538461538461539,
+                    "mean_width": 0.008343735223958667
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9612403100775194,
+                    "mean_width": 0.00798411531060604
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.6821705426356589,
+                    "mean_width": 0.017536919197497405
+                  }
+                ]
+              }
+            }
+          ],
+          "scope": "Persistence centre, one-hour target within ten-minute tolerance. Fixed residual interval versus last 100 matured residuals. Test observations may update rolling calibration only when their target is available. Nonnegative lower bound. Coverage is empirical, not a guarantee."
+        },
+        {
+          "channel": 4,
+          "calibration_count": 388,
+          "test_count": 388,
+          "calibration_origin_start": 196,
+          "test_origin_start": 590,
+          "rolling_window": 100,
+          "levels": [
+            {
+              "nominal_coverage": 0.8,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.6443298969072165,
+                  "mean_width": 0.0024913537815342275
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.7769230769230769,
+                    "mean_width": 0.002491353781534228
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.7984496124031008,
+                    "mean_width": 0.002491353781534228
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.35658914728682173,
+                    "mean_width": 0.002491353781534227
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.6984536082474226,
+                  "mean_width": 0.003620090363519328
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8,
+                    "mean_width": 0.002664851857903113
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.8372093023255814,
+                    "mean_width": 0.002745735449869268
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.4573643410852713,
+                    "mean_width": 0.005457088732441542
+                  }
+                ]
+              }
+            },
+            {
+              "nominal_coverage": 0.9,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.7242268041237113,
+                  "mean_width": 0.0033461210708493746
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8769230769230769,
+                    "mean_width": 0.003346121070849376
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.8837209302325582,
+                    "mean_width": 0.003346121070849375
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.4108527131782946,
+                    "mean_width": 0.0033461210708493725
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.8092783505154639,
+                  "mean_width": 0.0053764721972680285
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8846153846153846,
+                    "mean_width": 0.003495918864546476
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9069767441860465,
+                    "mean_width": 0.004167840059242736
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.6356589147286822,
+                    "mean_width": 0.00848023560082667
+                  }
+                ]
+              }
+            },
+            {
+              "nominal_coverage": 0.95,
+              "fixed": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.7345360824742269,
+                  "mean_width": 0.003640772551601847
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.8846153846153846,
+                    "mean_width": 0.0036407725516018484
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.8914728682170543,
+                    "mean_width": 0.0036407725516018476
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.4263565891472868,
+                    "mean_width": 0.003640772551601845
+                  }
+                ]
+              },
+              "rolling": {
+                "overall": {
+                  "count": 388,
+                  "coverage": 0.8556701030927835,
+                  "mean_width": 0.008354461201169923
+                },
+                "chronological_thirds": [
+                  {
+                    "count": 130,
+                    "coverage": 0.9153846153846154,
+                    "mean_width": 0.0048538911791328465
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.9457364341085271,
+                    "mean_width": 0.008929324131486688
+                  },
+                  {
+                    "count": 129,
+                    "coverage": 0.7054263565891473,
+                    "mean_width": 0.01130730449461145
+                  }
+                ]
+              }
+            }
+          ],
+          "scope": "Persistence centre, one-hour target within ten-minute tolerance. Fixed residual interval versus last 100 matured residuals. Test observations may update rolling calibration only when their target is available. Nonnegative lower bound. Coverage is empirical, not a guarantee."
+        }
+      ],
+      "scope": "Test 2 only. Three nominal coverage levels predeclared; fixed vs causal rolling residual intervals around persistence. Dependent time series, no formal coverage guarantee, no physical failure or RUL inference."
+    }
   }
 }

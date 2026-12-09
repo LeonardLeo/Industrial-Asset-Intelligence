@@ -1,4 +1,4 @@
-name: Publish refined policy comparison and replay evidence
+name: Publish uncertainty-inclusive research and final phase-four captures
 on:
   push:
     branches: ["portfolio/asset-research"]

@@ -59,6 +59,12 @@ try:
         assert page.locator("#topology-results tr").count()==4
         assert page.locator("#regime-results tr").count()==16
         assert page.locator("#transfer-results tr").count()==3
+        assert page.locator("#coverage-results tr").count()==4
+        expect(page.locator("#coverage-results tr").first).to_contain_text("35.1%")
+        page.locator("#coverage-level").select_option("0.95")
+        assert page.locator("#coverage-results tr").count()==4
+        page.locator("#coverage-level").select_option("0.9")
+        page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=out/"research-record.png",full_page=True)
         page.set_viewport_size({"width":390,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -81,6 +87,7 @@ try:
         page.locator("#grid-filter").select_option("all")
         assert page.locator("#policy-table tr").count()==24
         page.set_viewport_size({"width":1440,"height":1000})
+        page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=out/"policy-lab.png",full_page=True)
         with page.expect_download() as download:
             page.get_by_role("button",name="Export scenario JSON").click()
