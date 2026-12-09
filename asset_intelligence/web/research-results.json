@@ -2815,5 +2815,393 @@
       ],
       "scope": "Test 2 only. Three nominal coverage levels predeclared; fixed vs causal rolling residual intervals around persistence. Dependent time series, no formal coverage guarantee, no physical failure or RUL inference."
     }
+  },
+  "xplora": {
+    "workflow_run": 48346927913,
+    "source_commit": "4ca5a638ac5bc880adc795dd687ed89ee7980a4f",
+    "aggregate": {
+      "source_sha256": "6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2",
+      "xplora_commit": "b716de9aa46e0787d477ac6cf7f2fd8e4dadb201",
+      "groups": [
+        {
+          "series": "T3-CH01",
+          "rows": 4448,
+          "long_gaps": 3,
+          "off_grid_gaps": 5,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 4441,
+              "pearson": 0.8531354653749125
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 4421,
+              "pearson": 0.8102330197988593
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T3-CH02",
+          "rows": 4448,
+          "long_gaps": 3,
+          "off_grid_gaps": 5,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 4441,
+              "pearson": 0.7011370277664716
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 4421,
+              "pearson": 0.6922673134937365
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T3-CH03",
+          "rows": 4448,
+          "long_gaps": 3,
+          "off_grid_gaps": 5,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 4441,
+              "pearson": 0.5271886955458159
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 4421,
+              "pearson": 0.5160629926475311
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T3-CH04",
+          "rows": 4448,
+          "long_gaps": 3,
+          "off_grid_gaps": 5,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 4441,
+              "pearson": 0.9491646984705369
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 4421,
+              "pearson": 0.9181323826189448
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T1-CH01",
+          "rows": 2156,
+          "long_gaps": 24,
+          "off_grid_gaps": 188,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 2106,
+              "pearson": 0.9840848150589483
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 1979,
+              "pearson": 0.9822776846880269
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T1-CH02",
+          "rows": 2156,
+          "long_gaps": 24,
+          "off_grid_gaps": 188,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 2106,
+              "pearson": 0.986036301301107
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 1979,
+              "pearson": 0.986440211112978
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T1-CH03",
+          "rows": 2156,
+          "long_gaps": 24,
+          "off_grid_gaps": 188,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 2106,
+              "pearson": 0.9839660087599422
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 1979,
+              "pearson": 0.9828562523296711
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T1-CH04",
+          "rows": 2156,
+          "long_gaps": 24,
+          "off_grid_gaps": 188,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 2106,
+              "pearson": 0.9838398941501407
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 1979,
+              "pearson": 0.9848005862257745
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T1-CH05",
+          "rows": 2156,
+          "long_gaps": 24,
+          "off_grid_gaps": 188,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 2106,
+              "pearson": 0.9818540370669162
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 1979,
+              "pearson": 0.9839802384536326
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T1-CH06",
+          "rows": 2156,
+          "long_gaps": 24,
+          "off_grid_gaps": 188,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 2106,
+              "pearson": 0.9936552324656113
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 1979,
+              "pearson": 0.9880793798554046
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T1-CH07",
+          "rows": 2156,
+          "long_gaps": 24,
+          "off_grid_gaps": 188,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 2106,
+              "pearson": 0.9556271484300249
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 1979,
+              "pearson": 0.9494063637500417
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T1-CH08",
+          "rows": 2156,
+          "long_gaps": 24,
+          "off_grid_gaps": 188,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 2106,
+              "pearson": 0.91941086910837
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 1979,
+              "pearson": 0.9156432864453093
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T2-CH01",
+          "rows": 984,
+          "long_gaps": 0,
+          "off_grid_gaps": 0,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 983,
+              "pearson": 0.9167721730786571
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 978,
+              "pearson": 0.8367025850051035
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T2-CH02",
+          "rows": 984,
+          "long_gaps": 0,
+          "off_grid_gaps": 0,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 983,
+              "pearson": 0.8720371236870721
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 978,
+              "pearson": 0.7773070678272559
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T2-CH03",
+          "rows": 984,
+          "long_gaps": 0,
+          "off_grid_gaps": 0,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 983,
+              "pearson": 0.8695000758405155
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 978,
+              "pearson": 0.7822149277530817
+            }
+          ],
+          "independent_oracle_match": true
+        },
+        {
+          "series": "T2-CH04",
+          "rows": 984,
+          "long_gaps": 0,
+          "off_grid_gaps": 0,
+          "rms_lags": [
+            {
+              "column": "rms",
+              "lag": 1,
+              "seasonal_candidate": false,
+              "paired_rows": 983,
+              "pearson": 0.9259358951139338
+            },
+            {
+              "column": "rms",
+              "lag": 6,
+              "seasonal_candidate": true,
+              "paired_rows": 978,
+              "pearson": 0.8095732841861619
+            }
+          ],
+          "independent_oracle_match": true
+        }
+      ],
+      "groups_analysed": 16,
+      "rows": 38976,
+      "fields": [
+        "rms",
+        "kurtosis",
+        "crest",
+        "band_2000_5000",
+        "band_5000_10000"
+      ],
+      "scope": "Descriptive data readiness audit across independent run/channel timestamp groups. Exact 10/60 minute RMS lag counts and gap metrics checked against a separate timestamp-set oracle. Correlations are descriptive, not forecasts. No full EDA report, source-derived rows or raw signals exported."
+    }
   }
 }

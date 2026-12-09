@@ -1,8 +1,12 @@
 # Industrial Asset Intelligence
 
-Vibration measurements offer a way to investigate changes in rotating equipment before its final recorded failure. This project brings signal inspection, reference-calibrated condition monitoring and chronological forecasting into a historical research workbench.
+A historical condition-monitoring workbench for inspecting vibration signals, testing alert policies and studying the reliability of forecasts. The application uses a deterministic generated rig for demonstration and supports local replay of the original IMS Test 2 experiment. It does not connect to equipment or diagnose faults.
 
-## Run the generated demonstration
+![Condition replay with vibration history, spectrum and alert evidence](docs/screenshots/condition-replay.png)
+
+## Run locally
+
+Requires Python 3.11 (the version used for verification).
 
 ```sh
 python -m pip install -r requirements.txt
@@ -10,21 +14,17 @@ python -m asset_intelligence.demo
 python -m asset_intelligence.server
 ```
 
-Open http://127.0.0.1:8000. Scrub the timeline, select channels, inspect waveforms and spectra, compare the reference-calibrated alert evidence and review retrospective forecasting errors.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use the Condition Replay to select a channel, move through the timeline, inspect vibration and envelope power spectra, compare frequency bands and separate shared from channel-relative changes. Scores are withheld during reference fitting. The generated rig deliberately introduces degradation in one channel; it is not empirical evidence.
 
-The generated four-channel rig is synthetic. Its degradation is injected deliberately to verify the software, not to demonstrate field accuracy.
+## Three workspaces
 
-## Replay workspace
+- **Condition Replay:** chronology, waveform display, Welch spectra, reference-calibrated alert evidence and synchronized channel comparison. [Mobile view](docs/screenshots/mobile.png).
+- **Research Record:** verified aggregate experiments, limitations and downloadable results. [Desktop](docs/screenshots/research-record.png) · [mobile](docs/screenshots/research-mobile.png).
+- **Policy Lab:** compare 24 fixed threshold/persistence configurations, hypothetical episode-based inspection costs and downloadable scenario assumptions. [Desktop](docs/screenshots/policy-lab.png) · [mobile](docs/screenshots/policy-mobile.png).
 
-![Synthetic condition replay](docs/screenshots/condition-replay.png)
+## Recorded IMS replay
 
-[Mobile capture](docs/screenshots/mobile.png) · [Capture provenance](docs/screenshots/manifest.json)
-
-## Research record
-
-The local application includes an [aggregate research page screenshot](docs/screenshots/research-record.png) containing the verified IMS Test 2 baseline (run 48330491460). The official archive hash is pinned to the verified source.
-
-To prepare the separate local-only recorded replay, confirm the source terms first:
+Install the optional data dependencies (a system libarchive installation is required; Ubuntu CI provides it). Review the [NASA source terms and catalogue](https://data.nasa.gov/dataset/ims-bearings) before confirming local processing.
 
 ```sh
 python -m pip install -r requirements-data.txt
@@ -32,46 +32,48 @@ python -m asset_intelligence.local_replay --confirm-source-terms
 python -m asset_intelligence.server --local-ims runs/ims-replay
 ```
 
-An existing copy of the official archive can be supplied with `--archive /path/to/IMS.zip`. Its digest must match. The ignored local replay directory contains derived signal envelopes, spectra and features, not raw vibration files. Do not commit or upload this directory. The browser is loopback-only and does not control equipment.
+An existing official archive can be supplied with `--archive /path/to/IMS.zip`. Its SHA-256 must match the pinned source. Allow several GB of temporary disk space. The optional local cache contains derived envelopes, power spectra and signal features, not the raw source files. It is ignored by Git and must not be uploaded. Replay metadata and trace database fingerprints and the exact channel/timestamp inventory are checked at startup. Older caches without the trace database fingerprint require regeneration into a **new** destination using `--destination`; do not overwrite them. The server listens on loopback only.
 
-## Real-data research
+## What the research found
+
+The official archive contains 9,464 snapshots and 951,910,400 individual channel measurements. The predeclared primary intervals contain 7,588 snapshots across 16 run/channel series. Test 3 includes 1,876 further observations beyond the documented interval; these are not assumed invalid or labelled as physical failure times.
+
+| Study | Main observation | Executed workflow |
+|---|---|---|
+| IMS Test 2 baseline | Channel 1 median RMS increased 4.88-fold | [48330491460](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48330491460) |
+| Multi-run alert policies | Test 1 absolute alerts cover almost 95% of post-reference snapshots | [48334677519](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48334677519) |
+| BuildML chronological forecasts | Neither learned family beats the best simple baseline on held-out MAE | [48335473847](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48335473847) |
+| Time-delay topology ablation | Two small improvements over ridge, two deteriorations; no simple-baseline win | [48335958821](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48335958821) |
+| Whole-run transfer | One of three rotations improves persistence MAE | [48339656645](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48339656645) |
+| Forecast uncertainty | Rolling 90% intervals achieve only 77.8–80.9% empirical coverage | [48346515704](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48346515704) |
+| Xplora temporal audit | All 16 grouped series match an independent gap and exact-time lag oracle | [48346927913](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48346927913) |
+
+The research record retains unsuccessful model comparisons. No learned model is deployed. The reference interval is assumed relatively stable, not independently labelled healthy. A persistent change is not an independently verified fault onset. An archived endpoint is not a measured physical remaining-life target. The unfiltered Hilbert envelope PSD is exploratory, not a validated bearing defect-frequency diagnostic. The cost calculator does not model successful repair or avoided failures.
+
+## Reproduce the studies
+
+Install `requirements-data.txt` for the official archive and run `python -m asset_intelligence.ims` or `python -m asset_intelligence.multi_run`. Optional libraries are pinned to source revisions. For the BuildML study, prepare the local replay first.
+
+| Study | Dependencies | Module |
+|---|---|---|
+| Chronological BuildML | requirements-ml.txt | asset_intelligence.ml_forecast |
+| Topology ablation | requirements-tda.txt | asset_intelligence.topology_study |
+| Whole-run transfer | requirements-data.txt + requirements-ml.txt | asset_intelligence.regime_study |
+| Residual intervals | requirements-data.txt | asset_intelligence.uncertainty_study |
+| Xplora audit | requirements-xplora.txt | asset_intelligence.xplora_audit |
+
+Execute each module with `python -m MODULE`. Outputs are aggregate JSON in the ignored `runs/` directory. The research modules acquire the pinned official archive into temporary storage; network access and local processing permission are required. No trained weights or source-derived per-observation results are redistributed.
+
+## Verification and sources
 
 ```sh
-python -m pip install -r requirements-data.txt
-python -m asset_intelligence.ims
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m asset_intelligence.demo
+python -m playwright install chromium
+python scripts/browser_check.py
 ```
 
-The optional research run downloads the official IMS archive into temporary storage, analyses test 2, and exports aggregate results only. Allow several GB of temporary storage. Raw vibration files are not redistributed. Source: [NASA PCoE](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), Bearing Data Set, J. Lee, H. Qiu, G. Yu, J. Lin and Rexnord Technical Services (2007), IMS, University of Cincinnati.
+[Capture provenance](docs/screenshots/manifest.json) · [Research plan](docs/RESEARCH_PLAN.md) · [Forecast protocol](docs/forecast-protocol.md) · [Topology](docs/topology-protocol.md) · [Regime](docs/regime-protocol.md) · [Uncertainty](docs/uncertainty-protocol.md) · [Xplora](docs/xplora-protocol.md)
 
-This is experimental research software, not an equipment safety controller. A flagged change does not establish a defect, and a historical run endpoint is not an independently measured failure onset.
-
-[Research plan and release gates](docs/RESEARCH_PLAN.md)
-
-## BuildML forecast benchmark
-
-The optional benchmark uses local Test 2 features, with chronological 60/20/20 source intervals and complete history/target containment in each interval. A validation-only choice among fixed ridge and random-forest candidates is compared with persistence and local linear trend on identical targets. No future window, failure label or endpoint time is an input. Run after preparing the local replay:
-
-```sh
-python -m pip install -r requirements-ml.txt
-python -m asset_intelligence.ml_forecast
-```
-
-Only aggregate errors and model names are exported; no weights or per-record predictions. See [forecast protocol](docs/forecast-protocol.md).
-
-## Inspection policy lab
-
-Open the Policy lab to compare 24 fixed threshold/persistence combinations on the loaded series, using explicit hypothetical inspection and downtime costs. The calculator charges one inspection per alert episode; it neither models successful repair nor claims avoided failures. All scenario parameters and results can be exported locally. The research record now includes the three-run investigation (9,464 decoded snapshots; 7,588 in primary intervals) and the executed BuildML benchmark. The default policy flagged approximately 94–95% of Test 1 post-reference observations. Persistence or local trend beat both learned feature families on held-out MAE in every Test 2 channel. These negative results are retained.
-
-## Topology ablation
-
-The executed time-delay topology study (458 selected snapshots; 262/75/96 matched examples per channel) used seven H0/H1 summaries and fixed ridge models. Topology improved two channels marginally and worsened two; neither learned family beat the best simple baseline on test MAE. See [protocol](docs/topology-protocol.md) and [run 48335958821](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48335958821). The optional topology dependencies are separate from the application.
-
-## Regime analysis
-
-The shared/relative RMS study and whole-run BuildML transfer study passed in run 48339656645. One of three transfer rotations improved persistence MAE; the other two worsened it. Absolute and relative alerts remain separate evidence sources; no model is deployed.
-
-The envelope spectrum uses unfiltered Hilbert amplitude and Welch PSD through 2 kHz. It is an exploratory signal view, not a bearing defect-frequency classifier. Replay schema 2 requires regeneration of earlier synthetic or local caches into a new destination. Recorded caches must also contain the trace database SHA-256 fingerprint; older schema-2 caches without this fingerprint are intentionally rejected. Choose a new destination rather than overwriting existing data. Sampling is restricted to the documented nominal 20 kHz, so the four band fractions span the full Nyquist interval.
-
-## Forecast uncertainty
-
-The chronological residual study (run 48346515704) compares fixed and rolling intervals around persistence at nominal 80%, 90% and 95% coverage. At nominal 90%, rolling calibration improves achieved coverage on every channel but none attains 90%; mean widths increase. See [protocol](docs/uncertainty-protocol.md). These are observed historical coverage rates, not guaranteed uncertainty bounds or predictions of failure.
+Source: [NASA PCoE Bearing Data Set](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), J. Lee, H. Qiu, G. Yu, J. Lin and Rexnord Technical Services (2007), IMS, University of Cincinnati. Nominal sampling rate 20 kHz; physical measurement units not confirmed. Source data and software licensing are separate.

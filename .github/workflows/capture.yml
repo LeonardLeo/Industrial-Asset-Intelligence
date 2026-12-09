@@ -1,4 +1,4 @@
-name: Publish cache-integrity and synchronized replay evidence
+name: Publish Xplora-inclusive research and synchronized replay evidence
 on:
   push:
     branches: ["portfolio/asset-research"]

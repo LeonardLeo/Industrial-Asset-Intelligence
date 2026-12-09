@@ -39,3 +39,13 @@ def test_uncertainty_snapshot():
         q=next(x for x in ch["levels"] if x["nominal_coverage"]==.9)
         assert q["fixed"]["overall"]["coverage"]<q["rolling"]["overall"]["coverage"]<.9
         assert q["rolling"]["overall"]["mean_width"]>q["fixed"]["overall"]["mean_width"]
+
+def test_xplora_snapshot():
+    d=json.loads((Path(__file__).parents[1]/"asset_intelligence/web/research-results.json").read_text())
+    a=d["xplora"]["aggregate"]
+    assert a["source_sha256"]==ARCHIVE_SHA and a["groups_analysed"]==16 and a["rows"]==38976
+    assert sum(g["rows"] for g in a["groups"])==a["rows"]
+    assert all(g["independent_oracle_match"] for g in a["groups"])
+    for run,counts in ((1,(24,188,2106,1979)),(2,(0,0,983,978)),(3,(3,5,4441,4421))):
+        for g in (x for x in a["groups"] if x["series"].startswith(f"T{run}-")):
+            assert (g["long_gaps"],g["off_grid_gaps"],*[x["paired_rows"] for x in g["rms_lags"]])==counts

@@ -63,6 +63,7 @@ try:
         assert page.locator("#regime-results tr").count()==16
         assert page.locator("#transfer-results tr").count()==3
         assert page.locator("#coverage-results tr").count()==4
+        assert page.locator("#quality-results tr").count()==3
         expect(page.locator("#coverage-results tr").first).to_contain_text("35.1%")
         page.locator("#coverage-level").select_option("0.95")
         assert page.locator("#coverage-results tr").count()==4

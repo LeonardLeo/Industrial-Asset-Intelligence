@@ -1,0 +1,2 @@
+-r requirements-data.txt
+xplora-automated-eda @ git+https://github.com/LeonardLeo/Xplora-Automated-EDA.git@b716de9aa46e0787d477ac6cf7f2fd8e4dadb201

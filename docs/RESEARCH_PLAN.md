@@ -27,3 +27,5 @@ The official legacy archive passed run 48330491460 (1,061,902,801 bytes, SHA-256
 ## Phase 5 release gates
 
 Retain the separate Test 3 full-archive sensitivity study; no physical RUL target is established. Replay now exposes synchronized shared and relative RMS scores after the reference interval. Local cache validation checks the database SHA-256 and exact timestamp/channel key inventory rather than row count alone. These are consistency safeguards, not signatures or access-control guarantees. The first 40/100 observations remain reference fitting, not online alerts. Release review must check source provenance, exact numerical aggregates, data boundaries and mobile rendering separately.
+
+Xplora real-data workflow 48346927913 passed on the pinned library revision. All 16 groups, 38,976 rows and exact 10/60-minute RMS pair counts reconciled with the independent timestamp oracle. Test 1 has 24 long and 188 off-grid gaps per channel; Test 2 has none; Test 3 has three long and five off-grid gaps per channel in the primary interval.
