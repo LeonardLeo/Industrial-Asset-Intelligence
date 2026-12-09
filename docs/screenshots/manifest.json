@@ -1,0 +1,19 @@
+{
+  "source_commit": "c8c3afda845062d5db68a833e75ab975580baf0d",
+  "workflow_run": "48330055341",
+  "mode": "synthetic",
+  "captures": [
+    {
+      "path": "condition-replay.png",
+      "sha256": "07545b5a0699f2c16ed732070908f0c0d4de4b0ed443a3d4440dbf7bf2a595a5",
+      "width": 1440,
+      "height": 1459
+    },
+    {
+      "path": "mobile.png",
+      "sha256": "38f38eabc18b6207af651b59550e6b1a41eb32f12e24b7729e7808ae64077b1f",
+      "width": 390,
+      "height": 2165
+    }
+  ]
+}
