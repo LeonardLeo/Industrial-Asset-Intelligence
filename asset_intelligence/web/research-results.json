@@ -1376,5 +1376,267 @@
       ],
       "scope": "Same-run per-channel RMS regression; chronological disjoint source intervals. Within-partition examples overlap. Target is observed RMS, not failure or remaining life. Validation-only choice per model family; fixed families both reported on test. No cross-machine generalisation."
     }
+  },
+  "topology": {
+    "workflow_run": 48335958821,
+    "source_commit": "1c500c2d37c32081d4ededdd56ae38ef6d2b734e",
+    "aggregate": {
+      "source_sha256": "6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2",
+      "inventory": {
+        "members": 995,
+        "expanded_declared_bytes": 1606214459,
+        "nested_archives": 1,
+        "sidecars": 5,
+        "nested_formats": [
+          {
+            "format": "rar",
+            "bytes": 85581092
+          }
+        ],
+        "run": 2,
+        "snapshots": 984,
+        "test2_snapshots": 984
+      },
+      "selected_snapshots": 458,
+      "embedding_dimension": 3,
+      "delay_samples": 10,
+      "points_per_cloud": 128,
+      "topology_features": [
+        "h0_mean",
+        "h0_max",
+        "h1_max",
+        "h1_second",
+        "h1_third",
+        "h1_total",
+        "h1_count_above_point1"
+      ],
+      "channels": [
+        {
+          "channel": 1,
+          "examples": {
+            "train": 262,
+            "validation": 75,
+            "test": 96
+          },
+          "feature_sets": {
+            "conventional": {
+              "validation": {
+                "mae": 0.00996510711908782,
+                "rmse": 0.018160128607193345,
+                "r2": 0.5464972995066153
+              },
+              "test": {
+                "mae": 0.03124617515354509,
+                "rmse": 0.06166564889265439,
+                "r2": 0.5784028296971555
+              }
+            },
+            "conventional_plus_topology": {
+              "validation": {
+                "mae": 0.009903919327083037,
+                "rmse": 0.018151964201364043,
+                "r2": 0.5469049780942653
+              },
+              "test": {
+                "mae": 0.031452586971401,
+                "rmse": 0.06222311377918666,
+                "r2": 0.5707457968796256
+              }
+            }
+          },
+          "baselines": {
+            "validation": {
+              "persistence": {
+                "mae": 0.007560832141014746,
+                "rmse": 0.016283865492070528
+              },
+              "trend": {
+                "mae": 0.010285523732266913,
+                "rmse": 0.02053563472351832
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.03002475219813117,
+                "rmse": 0.05790452355437787
+              },
+              "trend": {
+                "mae": 0.030734326504409687,
+                "rmse": 0.04990472367893709
+              }
+            }
+          }
+        },
+        {
+          "channel": 2,
+          "examples": {
+            "train": 262,
+            "validation": 75,
+            "test": 96
+          },
+          "feature_sets": {
+            "conventional": {
+              "validation": {
+                "mae": 0.001099570270607528,
+                "rmse": 0.0014139777690358746,
+                "r2": 0.5768264199357099
+              },
+              "test": {
+                "mae": 0.008123981327168807,
+                "rmse": 0.014729564589689145,
+                "r2": 0.6658303729871963
+              }
+            },
+            "conventional_plus_topology": {
+              "validation": {
+                "mae": 0.0010468355876033224,
+                "rmse": 0.0013582384339664321,
+                "r2": 0.609532030709016
+              },
+              "test": {
+                "mae": 0.007966650493752673,
+                "rmse": 0.014608170401529848,
+                "r2": 0.6713158150438816
+              }
+            }
+          },
+          "baselines": {
+            "validation": {
+              "persistence": {
+                "mae": 0.0010278224528795568,
+                "rmse": 0.001411664886796819
+              },
+              "trend": {
+                "mae": 0.001171669753475424,
+                "rmse": 0.0015523260575073252
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.005302411587213553,
+                "rmse": 0.012990990811948462
+              },
+              "trend": {
+                "mae": 0.004874260491249151,
+                "rmse": 0.011307633832626498
+              }
+            }
+          }
+        },
+        {
+          "channel": 3,
+          "examples": {
+            "train": 262,
+            "validation": 75,
+            "test": 96
+          },
+          "feature_sets": {
+            "conventional": {
+              "validation": {
+                "mae": 0.0012248767455374206,
+                "rmse": 0.0015764812331564451,
+                "r2": 0.025988128700175528
+              },
+              "test": {
+                "mae": 0.009707979608838414,
+                "rmse": 0.013998786517696071,
+                "r2": 0.6173823329941577
+              }
+            },
+            "conventional_plus_topology": {
+              "validation": {
+                "mae": 0.0013034540326886232,
+                "rmse": 0.0016867262749567587,
+                "r2": -0.11500254891639217
+              },
+              "test": {
+                "mae": 0.00969115976704775,
+                "rmse": 0.013954400037089084,
+                "r2": 0.6198048468647235
+              }
+            }
+          },
+          "baselines": {
+            "validation": {
+              "persistence": {
+                "mae": 0.0017374825424074536,
+                "rmse": 0.0021255533385987975
+              },
+              "trend": {
+                "mae": 0.0017758285819287276,
+                "rmse": 0.002219564533481142
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.005760714598435381,
+                "rmse": 0.011325213959519333
+              },
+              "trend": {
+                "mae": 0.005720330994012296,
+                "rmse": 0.013030552511168535
+              }
+            }
+          }
+        },
+        {
+          "channel": 4,
+          "examples": {
+            "train": 262,
+            "validation": 75,
+            "test": 96
+          },
+          "feature_sets": {
+            "conventional": {
+              "validation": {
+                "mae": 0.0024774129883144845,
+                "rmse": 0.0032286879068448857,
+                "r2": -0.1076162138897705
+              },
+              "test": {
+                "mae": 0.012655201077665275,
+                "rmse": 0.019287610933325143,
+                "r2": 0.18737472056599958
+              }
+            },
+            "conventional_plus_topology": {
+              "validation": {
+                "mae": 0.002495625249434298,
+                "rmse": 0.003244264466058744,
+                "r2": -0.1183292140749852
+              },
+              "test": {
+                "mae": 0.012795907113126214,
+                "rmse": 0.01949386774330367,
+                "r2": 0.16990177535623874
+              }
+            }
+          },
+          "baselines": {
+            "validation": {
+              "persistence": {
+                "mae": 0.001155634652015957,
+                "rmse": 0.0018679210492093807
+              },
+              "trend": {
+                "mae": 0.0014524756471937725,
+                "rmse": 0.0022899893858874215
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.003931988179643718,
+                "rmse": 0.00810985333365331
+              },
+              "trend": {
+                "mae": 0.003796021393551587,
+                "rmse": 0.006668094163336645
+              }
+            }
+          }
+        }
+      ],
+      "scope": "Fixed within-waveform standardised time-delay clouds, H0/H1 Vietoris–Rips summaries; deterministic timestamp hash subsample. Same purged chronological one-hour targets, fixed Ridge alpha 10, train-only scaling in BuildML. Single run, dependent examples; no clinical or physical fault identification, no RUL claim. No raw waveforms, topology rows or weights exported."
+    }
   }
 }

@@ -62,7 +62,7 @@ def is_test2(path):
 def run_matches(path,run):
     return bool(re.search(r"(?:^|/)(?:"+RUN_NAMES[run]+r")(?:[/.]|$)",path,re.I))
 
-def read_archive(path,workspace,run=2,trace_sink=None):
+def read_archive(path,workspace,run=2,trace_sink=None,snapshot_sink=None):
     channels=RUN_CHANNELS[run]
     import libarchive
     rows={};inventory={"members":0,"expanded_declared_bytes":0,"nested_archives":0,"test2_snapshots":0,"sidecars":0,"nested_formats":[]}
@@ -108,6 +108,7 @@ def read_archive(path,workspace,run=2,trace_sink=None):
                     stamp=datetime.strptime(basename,"%Y.%m.%d.%H.%M.%S").isoformat()
                     if stamp in rows:raise ValueError("Duplicate snapshot timestamp")
                     a=parse_snapshot(bytes(raw),channels)
+                    if snapshot_sink is not None:snapshot_sink(stamp,a)
                     features=[]
                     for j in range(channels):
                         item=analyse(a[:,j],FS,include_trace=trace_sink is not None)

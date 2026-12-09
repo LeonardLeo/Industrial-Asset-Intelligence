@@ -1,4 +1,4 @@
-name: Publish complete replay, research and policy lab captures
+name: Publish topology-inclusive research and verified policy lab captures
 on:
   push:
     branches: ["portfolio/asset-research"]

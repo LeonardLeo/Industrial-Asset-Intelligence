@@ -17,6 +17,7 @@ async function start(){try{
  for(const ch of ml.channels){const tr=el("tr"),v=[ch.baselines.test.persistence.mae,ch.baselines.test.trend.mae,ch.models.lag_only.test.mae,ch.models.lag_plus_signal.test.mae];tr.append(el("td",ch.id));for(const value of v){const cell=el("td",f(value,4));if(value===Math.min(...v))cell.className="winner";tr.append(cell)}$("ml-results").append(tr)}
  $("multi-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.multi_run.workflow_run;
  $("ml-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.buildml.workflow_run;
+ for(const ch of d.topology.aggregate.channels){const tr=el("tr");const v=[ch.feature_sets.conventional.test.mae,ch.feature_sets.conventional_plus_topology.test.mae,Math.min(ch.baselines.test.persistence.mae,ch.baselines.test.trend.mae)];tr.append(el("td","CH-"+ch.channel));for(const x of v){const td=el("td",f(x,5));if(x===Math.min(...v))td.className="winner";tr.append(td)}$("topology-results").append(tr)}$("topo-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.topology.workflow_run;
  $("research-body").hidden=false
 }catch(e){$("research-error").textContent="Verified research snapshot unavailable; no substitute results have been provided."}}
 start();

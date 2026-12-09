@@ -61,3 +61,7 @@ Only aggregate errors and model names are exported; no weights or per-record pre
 ## Inspection policy lab
 
 Open the Policy lab to compare 24 fixed threshold/persistence combinations on the loaded series, using explicit hypothetical inspection and downtime costs. The calculator charges one inspection per alert episode; it neither models successful repair nor claims avoided failures. All scenario parameters and results can be exported locally. The research record now includes the three-run investigation (9,464 decoded snapshots; 7,588 in primary intervals) and the executed BuildML benchmark. The default policy flagged approximately 94–95% of Test 1 post-reference observations. Persistence or local trend beat both learned feature families on held-out MAE in every Test 2 channel. These negative results are retained.
+
+## Topology ablation
+
+The executed time-delay topology study (458 selected snapshots; 262/75/96 matched examples per channel) used seven H0/H1 summaries and fixed ridge models. Topology improved two channels marginally and worsened two; neither learned family beat the best simple baseline on test MAE. See [protocol](docs/topology-protocol.md) and [run 48335958821](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48335958821). The optional topology dependencies are separate from the application.

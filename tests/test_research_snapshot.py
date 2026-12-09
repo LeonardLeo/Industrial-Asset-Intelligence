@@ -8,3 +8,18 @@ def test_frozen_baseline():
     assert a["inventory"]["test2_snapshots"]==984
     assert [x["alert_snapshots"] for x in a["assets"]]==[440,95,77,200]
     assert len(d["source_commit"])==40
+
+def test_multi_run_and_matched_research():
+    d=json.loads((Path(__file__).parents[1]/"asset_intelligence/web/research-results.json").read_text())
+    runs=d["multi_run"]["aggregate"]["runs"]
+    assert sum(r["observed_count"] for r in runs)==9464
+    assert sum(r["analysis_count"] for r in runs)==7588
+    assert sum(r["observed_count"]*len(r["channels"])*20480 for r in runs)==951910400
+    assert runs[2]["excluded_after_documented_endpoint"]==1876
+    for ch in d["buildml"]["aggregate"]["channels"]:
+        assert [ch["partitions"][k]["examples"] for k in ("train","validation","test")]==[573,180,180]
+        baseline=min(v["mae"] for v in ch["baselines"]["test"].values())
+        assert all(v["test"]["mae"]>baseline for v in ch["models"].values())
+    for ch in d["topology"]["aggregate"]["channels"]:
+        assert ch["examples"]=={"train":262,"validation":75,"test":96}
+        assert min(v["test"]["mae"] for v in ch["feature_sets"].values())>min(v["mae"] for v in ch["baselines"]["test"].values())

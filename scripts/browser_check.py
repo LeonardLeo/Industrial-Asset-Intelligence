@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,sys,time,urllib.request
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 
 out=Path("runs/screenshots");out.mkdir(parents=True,exist_ok=True)
 server=subprocess.Popen([sys.executable,"-m","asset_intelligence.server"])
@@ -52,6 +52,7 @@ try:
         assert "440" in page.locator("#alerts tr").first.inner_text()
         assert page.locator("#run-inventory tr").count()==3
         assert page.locator("#ml-results tr").count()==4
+        assert page.locator("#topology-results tr").count()==4
         page.screenshot(path=out/"research-record.png",full_page=True)
         page.set_viewport_size({"width":390,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -66,7 +67,7 @@ try:
         page.locator("#threshold").select_option("8")
         page.locator("#inspection_cost").fill("250")
         page.get_by_role("button",name="Evaluate scenario").click()
-        page.wait_for_function("document.querySelector('#selection').textContent.includes('RMS only / 8')")
+        expect(page.locator("#selection")).to_contain_text("RMS only / 8")
         assert page.locator(".selected-policy").count()==1
         page.set_viewport_size({"width":1440,"height":1000})
         page.screenshot(path=out/"policy-lab.png",full_page=True)
