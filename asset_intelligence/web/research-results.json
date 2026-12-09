@@ -1638,5 +1638,501 @@
       ],
       "scope": "Fixed within-waveform standardised time-delay clouds, H0/H1 Vietoris–Rips summaries; deterministic timestamp hash subsample. Same purged chronological one-hour targets, fixed Ridge alpha 10, train-only scaling in BuildML. Single run, dependent examples; no clinical or physical fault identification, no RUL claim. No raw waveforms, topology rows or weights exported."
     }
+  },
+  "regime": {
+    "workflow_run": 48339656645,
+    "source_commit": "4b5a8bd88bde6b4b5147243fe06838cebcae56b6",
+    "aggregate": {
+      "archive_sha256": "6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2",
+      "inventory": [
+        {
+          "run": 1,
+          "decoded": 2156,
+          "analysed": 2156
+        },
+        {
+          "run": 2,
+          "decoded": 984,
+          "analysed": 984
+        },
+        {
+          "run": 3,
+          "decoded": 6324,
+          "analysed": 4448
+        }
+      ],
+      "regime": [
+        {
+          "run": 1,
+          "shared_rms": {
+            "alert_snapshots": 1952,
+            "episodes": 24,
+            "first_alert": "2003-10-29T14:59:46",
+            "hours_before_endpoint": 656.6694444444445,
+            "post_reference_alert_fraction": 0.9494163424124513,
+            "max_episode_snapshots": 303
+          },
+          "channels": [
+            {
+              "channel": 1,
+              "absolute_four_feature": {
+                "alert_snapshots": 1952,
+                "episodes": 24,
+                "first_alert": "2003-10-29T14:59:46",
+                "hours_before_endpoint": 656.6694444444445,
+                "post_reference_alert_fraction": 0.9494163424124513,
+                "max_episode_snapshots": 303
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 2,
+              "absolute_four_feature": {
+                "alert_snapshots": 1952,
+                "episodes": 24,
+                "first_alert": "2003-10-29T14:59:46",
+                "hours_before_endpoint": 656.6694444444445,
+                "post_reference_alert_fraction": 0.9494163424124513,
+                "max_episode_snapshots": 303
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 3,
+              "absolute_four_feature": {
+                "alert_snapshots": 1930,
+                "episodes": 31,
+                "first_alert": "2003-10-29T14:59:46",
+                "hours_before_endpoint": 656.6694444444445,
+                "post_reference_alert_fraction": 0.938715953307393,
+                "max_episode_snapshots": 214
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 4,
+              "absolute_four_feature": {
+                "alert_snapshots": 1952,
+                "episodes": 24,
+                "first_alert": "2003-10-29T14:59:46",
+                "hours_before_endpoint": 656.6694444444445,
+                "post_reference_alert_fraction": 0.9494163424124513,
+                "max_episode_snapshots": 303
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 5,
+              "absolute_four_feature": {
+                "alert_snapshots": 1952,
+                "episodes": 24,
+                "first_alert": "2003-10-29T14:59:46",
+                "hours_before_endpoint": 656.6694444444445,
+                "post_reference_alert_fraction": 0.9494163424124513,
+                "max_episode_snapshots": 303
+              },
+              "relative_rms": {
+                "alert_snapshots": 34,
+                "episodes": 3,
+                "first_alert": "2003-11-24T14:57:32",
+                "hours_before_endpoint": 32.70666666666666,
+                "post_reference_alert_fraction": 0.016536964980544747,
+                "max_episode_snapshots": 31
+              }
+            },
+            {
+              "channel": 6,
+              "absolute_four_feature": {
+                "alert_snapshots": 1952,
+                "episodes": 24,
+                "first_alert": "2003-10-29T14:59:46",
+                "hours_before_endpoint": 656.6694444444445,
+                "post_reference_alert_fraction": 0.9494163424124513,
+                "max_episode_snapshots": 303
+              },
+              "relative_rms": {
+                "alert_snapshots": 33,
+                "episodes": 2,
+                "first_alert": "2003-11-25T11:07:32",
+                "hours_before_endpoint": 12.54,
+                "post_reference_alert_fraction": 0.016050583657587547,
+                "max_episode_snapshots": 31
+              }
+            },
+            {
+              "channel": 7,
+              "absolute_four_feature": {
+                "alert_snapshots": 1949,
+                "episodes": 25,
+                "first_alert": "2003-10-29T14:59:46",
+                "hours_before_endpoint": 656.6694444444445,
+                "post_reference_alert_fraction": 0.9479571984435797,
+                "max_episode_snapshots": 303
+              },
+              "relative_rms": {
+                "alert_snapshots": 500,
+                "episodes": 13,
+                "first_alert": "2003-11-21T01:34:03",
+                "hours_before_endpoint": 118.09805555555556,
+                "post_reference_alert_fraction": 0.24319066147859922,
+                "max_episode_snapshots": 165
+              }
+            },
+            {
+              "channel": 8,
+              "absolute_four_feature": {
+                "alert_snapshots": 1946,
+                "episodes": 26,
+                "first_alert": "2003-10-29T14:59:46",
+                "hours_before_endpoint": 656.6694444444445,
+                "post_reference_alert_fraction": 0.9464980544747081,
+                "max_episode_snapshots": 303
+              },
+              "relative_rms": {
+                "alert_snapshots": 503,
+                "episodes": 13,
+                "first_alert": "2003-11-21T01:04:03",
+                "hours_before_endpoint": 118.59805555555556,
+                "post_reference_alert_fraction": 0.2446498054474708,
+                "max_episode_snapshots": 165
+              }
+            }
+          ],
+          "scope": "Shared RMS movement and leave-one-channel-out relative RMS screening. Different feature scopes, not a replacement for the absolute policy. Synchronized channels may share transmitted vibration and operating shifts; no fault labels."
+        },
+        {
+          "run": 2,
+          "shared_rms": {
+            "alert_snapshots": 108,
+            "episodes": 1,
+            "first_alert": "2004-02-18T12:12:39",
+            "hours_before_endpoint": 18.166666666666668,
+            "post_reference_alert_fraction": 0.12217194570135746,
+            "max_episode_snapshots": 108
+          },
+          "channels": [
+            {
+              "channel": 1,
+              "absolute_four_feature": {
+                "alert_snapshots": 440,
+                "episodes": 1,
+                "first_alert": "2004-02-16T05:12:39",
+                "hours_before_endpoint": 73.16666666666667,
+                "post_reference_alert_fraction": 0.497737556561086,
+                "max_episode_snapshots": 440
+              },
+              "relative_rms": {
+                "alert_snapshots": 429,
+                "episodes": 2,
+                "first_alert": "2004-02-16T06:12:39",
+                "hours_before_endpoint": 72.16666666666667,
+                "post_reference_alert_fraction": 0.4852941176470588,
+                "max_episode_snapshots": 428
+              }
+            },
+            {
+              "channel": 2,
+              "absolute_four_feature": {
+                "alert_snapshots": 95,
+                "episodes": 1,
+                "first_alert": "2004-02-18T14:22:39",
+                "hours_before_endpoint": 16,
+                "post_reference_alert_fraction": 0.1074660633484163,
+                "max_episode_snapshots": 95
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 3,
+              "absolute_four_feature": {
+                "alert_snapshots": 77,
+                "episodes": 1,
+                "first_alert": "2004-02-18T17:22:39",
+                "hours_before_endpoint": 13,
+                "post_reference_alert_fraction": 0.08710407239819004,
+                "max_episode_snapshots": 77
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 4,
+              "absolute_four_feature": {
+                "alert_snapshots": 200,
+                "episodes": 3,
+                "first_alert": "2004-02-17T07:52:39",
+                "hours_before_endpoint": 46.5,
+                "post_reference_alert_fraction": 0.22624434389140272,
+                "max_episode_snapshots": 147
+              },
+              "relative_rms": {
+                "alert_snapshots": 30,
+                "episodes": 8,
+                "first_alert": "2004-02-17T07:52:39",
+                "hours_before_endpoint": 46.5,
+                "post_reference_alert_fraction": 0.033936651583710405,
+                "max_episode_snapshots": 8
+              }
+            }
+          ],
+          "scope": "Shared RMS movement and leave-one-channel-out relative RMS screening. Different feature scopes, not a replacement for the absolute policy. Synchronized channels may share transmitted vibration and operating shifts; no fault labels."
+        },
+        {
+          "run": 3,
+          "shared_rms": {
+            "alert_snapshots": 0,
+            "episodes": 0,
+            "first_alert": null,
+            "hours_before_endpoint": null,
+            "post_reference_alert_fraction": 0,
+            "max_episode_snapshots": 0
+          },
+          "channels": [
+            {
+              "channel": 1,
+              "absolute_four_feature": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 2,
+              "absolute_four_feature": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "relative_rms": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              }
+            },
+            {
+              "channel": 3,
+              "absolute_four_feature": {
+                "alert_snapshots": 0,
+                "episodes": 0,
+                "first_alert": null,
+                "hours_before_endpoint": null,
+                "post_reference_alert_fraction": 0,
+                "max_episode_snapshots": 0
+              },
+              "relative_rms": {
+                "alert_snapshots": 25,
+                "episodes": 11,
+                "first_alert": "2004-03-23T10:51:57",
+                "hours_before_endpoint": 296.1666666666667,
+                "post_reference_alert_fraction": 0.005749770009199632,
+                "max_episode_snapshots": 10
+              }
+            },
+            {
+              "channel": 4,
+              "absolute_four_feature": {
+                "alert_snapshots": 72,
+                "episodes": 5,
+                "first_alert": "2004-03-18T17:25:20",
+                "hours_before_endpoint": 409.61027777777775,
+                "post_reference_alert_fraction": 0.01655933762649494,
+                "max_episode_snapshots": 62
+              },
+              "relative_rms": {
+                "alert_snapshots": 631,
+                "episodes": 92,
+                "first_alert": "2004-03-18T17:25:20",
+                "hours_before_endpoint": 409.61027777777775,
+                "post_reference_alert_fraction": 0.1451241950321987,
+                "max_episode_snapshots": 94
+              }
+            }
+          ],
+          "scope": "Shared RMS movement and leave-one-channel-out relative RMS screening. Different feature scopes, not a replacement for the absolute policy. Synchronized channels may share transmitted vibration and operating shifts; no fault labels."
+        }
+      ],
+      "transfer": [
+        {
+          "train_run": 1,
+          "validation_run": 2,
+          "test_run": 3,
+          "counts": {
+            "train": 13520,
+            "validation": 3468,
+            "test": 17124
+          },
+          "validation": {
+            "ridge": {
+              "mae": 0.03686608127759031,
+              "rmse": 0.2300930467604526,
+              "r2": 0.41541993051422743
+            },
+            "forest": {
+              "mae": 0.05283287360618465,
+              "rmse": 0.22778217246529128,
+              "r2": 0.42710309460160023
+            }
+          },
+          "selected": "ridge",
+          "validation_persistence": {
+            "mae": 0.03530776209786487,
+            "rmse": 0.2307085765689531
+          },
+          "test_model": {
+            "mae": 0.014479650150736522,
+            "rmse": 0.02168472930753387,
+            "r2": 0.8812328974409303
+          },
+          "test_persistence": {
+            "mae": 0.016155349026495163,
+            "rmse": 0.02494944764700665
+          }
+        },
+        {
+          "train_run": 2,
+          "validation_run": 3,
+          "test_run": 1,
+          "counts": {
+            "train": 3468,
+            "validation": 17124,
+            "test": 13520
+          },
+          "validation": {
+            "ridge": {
+              "mae": 0.07079485943380351,
+              "rmse": 0.08738150566583511,
+              "r2": -0.9285335506591299
+            },
+            "forest": {
+              "mae": 0.04774734127228057,
+              "rmse": 0.06225526628469513,
+              "r2": 0.021095463066682085
+            }
+          },
+          "selected": "forest",
+          "validation_persistence": {
+            "mae": 0.016155349026495163,
+            "rmse": 0.02494944764700665
+          },
+          "test_model": {
+            "mae": 0.021228772602802218,
+            "rmse": 0.035095607416983,
+            "r2": 0.8312875464777002
+          },
+          "test_persistence": {
+            "mae": 0.009255689971117451,
+            "rmse": 0.02315049710027708
+          }
+        },
+        {
+          "train_run": 3,
+          "validation_run": 1,
+          "test_run": 2,
+          "counts": {
+            "train": 17124,
+            "validation": 13520,
+            "test": 3468
+          },
+          "validation": {
+            "ridge": {
+              "mae": 0.028247895918012068,
+              "rmse": 0.04117694429168898,
+              "r2": 0.7677531436446376
+            },
+            "forest": {
+              "mae": 0.11721058209733302,
+              "rmse": 0.13743704695439501,
+              "r2": -1.5873146329514887
+            }
+          },
+          "selected": "ridge",
+          "validation_persistence": {
+            "mae": 0.009255689971117451,
+            "rmse": 0.02315049710027708
+          },
+          "test_model": {
+            "mae": 0.044797748964539114,
+            "rmse": 0.22800303240763103,
+            "r2": 0.42599158250644364
+          },
+          "test_persistence": {
+            "mae": 0.03530776209786487,
+            "rmse": 0.2307085765689531
+          }
+        }
+      ],
+      "features": [
+        "log_current",
+        "log_lag1",
+        "log_lag3",
+        "log_lag6",
+        "log_mean12",
+        "log_std12",
+        "relative_log",
+        "kurtosis",
+        "crest",
+        "band_2000_5000",
+        "band_5000_10000"
+      ],
+      "scope": "Three rotations with entire experiment held out; training/validation/test use different runs. Target log RMS relative to initial 100 local observations; not RUL. Local reference assumed available before forecasts. Common and relative monitoring are separate descriptive views; no ground-truth diagnosis, no external rig generalisation."
+    }
   }
 }

@@ -65,3 +65,7 @@ Open the Policy lab to compare 24 fixed threshold/persistence combinations on th
 ## Topology ablation
 
 The executed time-delay topology study (458 selected snapshots; 262/75/96 matched examples per channel) used seven H0/H1 summaries and fixed ridge models. Topology improved two channels marginally and worsened two; neither learned family beat the best simple baseline on test MAE. See [protocol](docs/topology-protocol.md) and [run 48335958821](https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/48335958821). The optional topology dependencies are separate from the application.
+
+## Regime analysis
+
+The shared/relative RMS study and whole-run BuildML transfer study passed in run 48339656645. One of three transfer rotations improved persistence MAE; the other two worsened it. Absolute and relative alerts remain separate evidence sources; no model is deployed.

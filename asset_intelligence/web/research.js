@@ -18,6 +18,9 @@ async function start(){try{
  $("multi-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.multi_run.workflow_run;
  $("ml-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.buildml.workflow_run;
  for(const ch of d.topology.aggregate.channels){const tr=el("tr");const v=[ch.feature_sets.conventional.test.mae,ch.feature_sets.conventional_plus_topology.test.mae,Math.min(ch.baselines.test.persistence.mae,ch.baselines.test.trend.mae)];tr.append(el("td","CH-"+ch.channel));for(const x of v){const td=el("td",f(x,5));if(x===Math.min(...v))td.className="winner";tr.append(td)}$("topology-results").append(tr)}$("topo-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.topology.workflow_run;
+ for(const r of d.regime.aggregate.regime){for(const c of r.channels){const tr=el("tr");for(const v of ["T"+r.run+" / CH "+c.channel,f(c.absolute_four_feature.post_reference_alert_fraction*100,1),f(c.relative_rms.post_reference_alert_fraction*100,1),f(r.shared_rms.post_reference_alert_fraction*100,1)])tr.append(el("td",v));$("regime-results").append(tr)}}
+ for(const t of d.regime.aggregate.transfer){const tr=el("tr");for(const v of ["Test "+t.test_run,t.selected,f(t.test_persistence.mae,5),f(t.test_model.mae,5)])tr.append(el("td",v));$("transfer-results").append(tr)}
+ $("regime-link").href="https://github.com/LeonardLeo/Industrial-Asset-Intelligence/actions/runs/"+d.regime.workflow_run;
  $("research-body").hidden=false
 }catch(e){$("research-error").textContent="Verified research snapshot unavailable; no substitute results have been provided."}}
 start();

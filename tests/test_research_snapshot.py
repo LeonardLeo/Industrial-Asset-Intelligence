@@ -23,3 +23,11 @@ def test_multi_run_and_matched_research():
     for ch in d["topology"]["aggregate"]["channels"]:
         assert ch["examples"]=={"train":262,"validation":75,"test":96}
         assert min(v["test"]["mae"] for v in ch["feature_sets"].values())>min(v["mae"] for v in ch["baselines"]["test"].values())
+
+def test_regime_reconciliation():
+    d=json.loads((Path(__file__).parents[1]/"asset_intelligence/web/research-results.json").read_text())
+    r=d["regime"]["aggregate"]
+    assert len(r["transfer"])==3
+    assert [x["test_run"] for x in r["transfer"]]==[3,1,2]
+    assert sum(x["test_model"]["mae"]<x["test_persistence"]["mae"] for x in r["transfer"])==1
+    assert sum(len(x["channels"]) for x in r["regime"])==16
