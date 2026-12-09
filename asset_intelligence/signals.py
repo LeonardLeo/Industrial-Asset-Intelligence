@@ -7,7 +7,7 @@ FEATURES=("rms","std","peak","crest","kurtosis","dominant_hz","spectral_centroid
 
 def analyse(x,fs=20000,include_trace=False):
     x=np.asarray(x,dtype=np.float64)
-    if x.ndim!=1 or not 1024<=len(x)<=65536 or not np.isfinite(x).all() or not 20000<=fs<=100000 or not np.isfinite(fs):
+    if x.ndim!=1 or not 1024<=len(x)<=65536 or not np.isfinite(x).all() or fs!=20000 or not np.isfinite(fs):
         raise ValueError("Expected a finite, bounded one-dimensional signal and supported sampling frequency")
     if np.max(np.abs(x))>1e8:raise ValueError("Signal magnitude exceeds numerical bound")
     centered=x-x.mean()
@@ -30,4 +30,6 @@ def analyse(x,fs=20000,include_trace=False):
         blocks=np.array_split(x, min(256,len(x)))
         result["trace"]=[[float(v.min()),float(v.max())] for v in blocks]
         result["spectrum"]=[[float(f),float(p)] for f,p in zip(freq,psd)]
+        ef,ep=welch(envelope-envelope.mean(),fs=fs,nperseg=2048,detrend=False)
+        result["envelope_spectrum"]=[[float(f),float(p)] for f,p in zip(ef,ep) if f<=2000]
     return result

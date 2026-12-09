@@ -2,7 +2,7 @@ name: Local-only real IMS replay verification
 on:
   push:
     branches: ["portfolio/asset-research"]
-    paths: ["asset_intelligence/local_replay.py", ".github/workflows/local-ims.yml"]
+    paths: ["asset_intelligence/local_replay.py", "asset_intelligence/signals.py", "asset_intelligence/server.py", "scripts/check_local_ims.py", "scripts/browser_local.py", ".github/workflows/local-ims.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install -r requirements-data.txt
+      - run: python -m pip install -r requirements-data.txt -r requirements-dev.txt
       - run: python -m asset_intelligence.local_replay --confirm-source-terms
       - run: PYTHONPATH=. python scripts/check_local_ims.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_local.py
       # No source-derived row, cache, screenshot or waveform artifacts.

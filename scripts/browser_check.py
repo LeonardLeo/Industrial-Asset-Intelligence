@@ -24,6 +24,10 @@ try:
         assert page.locator("#index").inner_text()=="180 / 180"
         assert page.locator("#signal-state").inner_text().lower()=="alert"
         page.locator("#wave svg").wait_for()
+        page.locator("#spectrum-mode").select_option("envelope_spectrum")
+        page.locator("#frequency-range").select_option("500")
+        expect(page.locator("#spectrum-summary")).to_contain_text("Envelope spectrum · 0–500 Hz")
+        assert page.locator("#band-comparison progress").count()==8
         page.screenshot(path=out/"condition-replay.png",full_page=True)
         page.get_by_role("button",name="Previous snapshot").click()
         assert page.locator("#index").inner_text()=="179 / 180"
@@ -53,6 +57,8 @@ try:
         assert page.locator("#run-inventory tr").count()==3
         assert page.locator("#ml-results tr").count()==4
         assert page.locator("#topology-results tr").count()==4
+        assert page.locator("#regime-results tr").count()==16
+        assert page.locator("#transfer-results tr").count()==3
         page.screenshot(path=out/"research-record.png",full_page=True)
         page.set_viewport_size({"width":390,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -69,3 +69,5 @@ The executed time-delay topology study (458 selected snapshots; 262/75/96 matche
 ## Regime analysis
 
 The shared/relative RMS study and whole-run BuildML transfer study passed in run 48339656645. One of three transfer rotations improved persistence MAE; the other two worsened it. Absolute and relative alerts remain separate evidence sources; no model is deployed.
+
+The envelope spectrum uses unfiltered Hilbert amplitude and Welch PSD through 2 kHz. It is an exploratory signal view, not a bearing defect-frequency classifier. Replay schema 2 requires regeneration of earlier synthetic or local caches into a new destination. Sampling is restricted to the documented nominal 20 kHz, so the four band fractions span the full Nyquist interval.

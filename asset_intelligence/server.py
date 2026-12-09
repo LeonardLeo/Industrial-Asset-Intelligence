@@ -15,6 +15,8 @@ def create_app(path=Path("runs/demo.json"),allow_local_ims=False):
     with path.open("rb") as stream:raw=stream.read(MAX_METADATA+1)
     if len(raw)>MAX_METADATA:raise ValueError("Replay metadata exceeds limit")
     data=json.loads(raw)
+    if not isinstance(data,dict):raise ValueError("Invalid replay document")
+    if data.get("schema")!=2:raise ValueError("Regenerate the replay with the current software (schema 2)")
     real=data.get("mode")=="ims_local"
     if data.get("mode")!="synthetic" and not (real and allow_local_ims):raise ValueError("Only generated demonstration or explicitly authorised local IMS replay is supported")
     db_path=None

@@ -41,9 +41,10 @@ def prepare(destination,archive=None):
                 path=Path(archive);source=verify_archive(path)
             with sqlite3.connect(temp/"traces.sqlite") as db:
                 db.execute("CREATE TABLE traces (stamp TEXT NOT NULL, channel INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(stamp,channel)) WITHOUT ROWID")
-                def sink(stamp,channel,trace,spectrum):
+                def sink(stamp,channel,trace,spectrum,envelope_spectrum):
                     payload=json.dumps({"trace":[[float(f"{v:.7g}") for v in p] for p in trace],
-                                        "spectrum":[[float(f"{v:.7g}") for v in p] for p in spectrum]},allow_nan=False,separators=(",",":"))
+                                        "spectrum":[[float(f"{v:.7g}") for v in p] for p in spectrum],
+                                        "envelope_spectrum":[[float(f"{v:.7g}") for v in p] for p in envelope_spectrum]},allow_nan=False,separators=(",",":"))
                     db.execute("INSERT INTO traces VALUES (?,?,?)",(stamp,channel,payload))
                 rows,inventory=read_archive(path,root,run=2,trace_sink=sink)
                 count=db.execute("SELECT count(*) FROM traces").fetchone()[0]
@@ -53,7 +54,7 @@ def prepare(destination,archive=None):
                 series=[{"timestamp":t,**rows[t][j]} for t in stamps]
                 assets.append({"id":f"CH-{j+1:02}","label":f"Channel {j+1}","monitor":calibrate(series,100),
                                "forecast":forecast(series),"elapsed_forecast":elapsed_forecast(series)})
-            data={"schema":1,"mode":"ims_local","title":"IMS Test 2 · historical bearing rig","source":source,
+            data={"schema":2,"mode":"ims_local","title":"IMS Test 2 · historical bearing rig","source":source,
                   "sample_rate_hz":FS,"sample_count":20480,"units":"recorded amplitude (unit not confirmed)",
                   "description":"Public IMS experimental vibration data, processed locally. Nominal sampling rate; actual timestamp gaps retained.",
                   "assets":assets,"trace_count":count}

@@ -1,4 +1,4 @@
-name: Publish topology-inclusive research and verified policy lab captures
+name: Publish regime-inclusive inspection and policy evidence
 on:
   push:
     branches: ["portfolio/asset-research"]

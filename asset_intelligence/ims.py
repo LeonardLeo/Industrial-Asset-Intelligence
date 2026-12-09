@@ -6,6 +6,7 @@ files only; member paths are never used as destination paths.
 import hashlib
 import json
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -39,7 +40,8 @@ def parse_snapshot(raw,channels=4):
 
 def acquire(path):
     failures=[]
-    for url in SOURCES:
+    if path.exists():raise ValueError("Download destination already exists")
+    for url in (SOURCES[0],SOURCES[1],SOURCES[1],SOURCES[1]):
         h=hashlib.sha256();size=0
         try:
             with urlopen(Request(url,headers={"User-Agent":"Industrial Asset Intelligence research"}),timeout=60) as r, path.open("xb") as dest:
@@ -54,6 +56,7 @@ def acquire(path):
         except (OSError,ValueError) as e:
             failures.append({"url":url,"error":type(e).__name__,"http_status":getattr(e,"code",None)})
             path.unlink(missing_ok=True)
+            if url==SOURCES[1]:time.sleep(2)
     raise RuntimeError("No official archive acquired: "+json.dumps(failures))
 
 def is_test2(path):
@@ -112,14 +115,14 @@ def read_archive(path,workspace,run=2,trace_sink=None,snapshot_sink=None):
                     features=[]
                     for j in range(channels):
                         item=analyse(a[:,j],FS,include_trace=trace_sink is not None)
-                        if trace_sink is not None:trace_sink(stamp,j,item.pop("trace"),item.pop("spectrum"))
+                        if trace_sink is not None:trace_sink(stamp,j,item.pop("trace"),item.pop("spectrum"),item.pop("envelope_spectrum"))
                         features.append(item)
                     rows[stamp]=features
                     inventory["test2_snapshots"]+=1
     walk(path)
     expected={1:2156,2:984}
     if run in expected and len(rows)!=expected[run]:raise ValueError(f"Run {run}: expected {expected[run]} snapshots, found {len(rows)}")
-    if run==3 and not 4448<=len(rows)<=7000:raise ValueError(f"Run 3 archive inventory outside documented investigation bounds: {len(rows)}")
+    if run==3 and len(rows)!=6324:raise ValueError(f"Run 3 archive inventory outside documented investigation bounds: {len(rows)}")
     inventory["run"]=run
     inventory["snapshots"]=len(rows)
     inventory.pop("test2_snapshots")
