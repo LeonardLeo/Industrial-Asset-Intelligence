@@ -79,3 +79,7 @@ python scripts/browser_check.py
 [Capture provenance](docs/screenshots/manifest.json) · [Research plan](docs/RESEARCH_PLAN.md) · [Forecast protocol](docs/forecast-protocol.md) · [Topology](docs/topology-protocol.md) · [Regime](docs/regime-protocol.md) · [Uncertainty](docs/uncertainty-protocol.md) · [Xplora](docs/xplora-protocol.md) · [Endpoint sensitivity](docs/endpoint-protocol.md)
 
 Source: [NASA PCoE Bearing Data Set](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), J. Lee, H. Qiu, G. Yu, J. Lin and Rexnord Technical Services (2007), IMS, University of Cincinnati. Nominal sampling rate 20 kHz; physical measurement units not confirmed. Source data and software licensing are separate.
+
+## Licence
+
+Original project software and documentation are available under [Apache-2.0](LICENSE). Third-party source data and dependencies retain their own terms. See [data and dependency boundaries](docs/DATA_AND_DEPENDENCIES.md) and [NOTICE](NOTICE).
